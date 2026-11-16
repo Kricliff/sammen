@@ -219,6 +219,60 @@
   .switch .sl::before { content: ""; position: absolute; width: 19px; height: 19px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.25); }
   .switch input:checked + .sl { background: var(--teal); }
   .switch input:checked + .sl::before { transform: translateX(19px); }
+  .adventLabel { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .adventGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
+  .adventCell { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .adventCell.open { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal); }
+  .adventCell.today { border: 2px solid var(--teal); }
+  .adventCell:disabled { opacity: 0.35; cursor: default; }
+  .adventSteps { margin: 4px 0 6px 20px; line-height: 1.6; }
+  .adventSteps li { margin-bottom: 4px; }
+  .adventAsk { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .adventAsk b { font-size: 0.92rem; }
+  .adventSource { display: block; margin-top: 10px; font-size: 0.8rem; color: var(--teal); }
+  #adventIntro { position: absolute; inset: 0; z-index: 60; overflow: hidden; display: flex; flex-direction: column; align-items: center; color: #f3f7f6; background: radial-gradient(120% 80% at 50% 0%, #2a6f6f 0%, #143c3c 55%, #0b2424 100%); padding: calc(18px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom)); animation: aiFade 0.5s ease-out both; }
+  #adventIntro .closeRow { position: absolute; top: calc(16px + env(safe-area-inset-top)); right: 16px; z-index: 5; }
+  #adventIntro .closeRow button { background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 999px; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; }
+  #adventIntro .flake { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: 0.7; pointer-events: none; animation: aiSnow linear infinite; }
+  #adventIntro .aiHead { text-align: center; margin: 8px 0 22px; z-index: 2; animation: aiUp 0.6s 0.15s ease-out both; }
+  #adventIntro .aiKicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #f2c36b; }
+  #adventIntro h2 { font-size: 1.9rem; margin: 6px 0 6px; color: #fff; }
+  #adventIntro .aiSub { font-size: 0.92rem; opacity: 0.8; max-width: 320px; margin: 0 auto; line-height: 1.45; }
+  #adventIntro .aiMid { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+  #adventIntro .aiGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; width: 100%; max-width: 400px; z-index: 2; perspective: 600px; }
+  #adventIntro .aiCell { position: relative; aspect-ratio: 1; animation: aiPop 0.45s ease-out both; }
+  #adventIntro .aiBack { position: absolute; inset: 0; border-radius: 10px; background: radial-gradient(circle, #ffe3a3 0%, #f2c36b 45%, #b9862f 100%); display: flex; align-items: center; justify-content: center; color: #6b4b12; font-size: 1.1rem; box-shadow: 0 0 22px rgba(242,195,107,0.6); }
+  #adventIntro .aiDoor { position: absolute; inset: 0; border-radius: 12px; background: linear-gradient(160deg, #24605d, #1a4a48); border: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.15rem; color: #fff; transform-origin: left center; transition: transform 0.9s cubic-bezier(.3,.7,.3,1); backface-visibility: hidden; }
+  #adventIntro .aiCell.future .aiDoor { opacity: 0.5; }
+  #adventIntro .aiCell.past .aiDoor { color: rgba(255,255,255,0.75); }
+  #adventIntro .aiCell.today .aiDoor { background: #2f8a86; border: 2px solid #f2c36b; box-shadow: 0 0 16px rgba(242,195,107,0.55); }
+  #adventIntro .aiCell.opened .aiDoor { transform: rotateY(-115deg); }
+  #adventIntro .aiText { z-index: 2; width: 100%; max-width: 400px; margin-top: 20px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 16px 18px; opacity: 0; transform: translateY(10px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  #adventIntro .aiText.show { opacity: 1; transform: none; }
+  #adventIntro .aiText b { display: block; font-size: 1.05rem; margin-bottom: 4px; color: #fff; }
+  #adventIntro .aiText p { font-size: 0.92rem; line-height: 1.5; opacity: 0.88; }
+  #adventIntro .aiBtns { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 400px; padding-top: 16px; z-index: 2; }
+  #adventIntro .aiBtns .btn { width: 100%; }
+  #adventIntro .aiBtns .btn.primary { background: #f2c36b; color: #3b2a08; }
+  #adventIntro .aiBtns .btn.light { background: rgba(255,255,255,0.14); color: #fff; }
+  @media (max-height: 720px) {
+    #adventIntro { overflow-y: auto; }
+    #adventIntro .aiHead { margin: 4px 0 12px; }
+    #adventIntro h2 { font-size: 1.4rem; margin: 4px 0; }
+    #adventIntro .aiSub { font-size: 0.85rem; }
+    #adventIntro .aiGrid { max-width: 262px !important; gap: 6px; }
+    #adventIntro .aiDoor { font-size: 0.95rem; }
+    #adventIntro .aiText { margin-top: 12px; padding: 12px 14px; }
+    #adventIntro .aiBtns { padding-top: 10px; }
+  }
+  @keyframes aiFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes aiUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes aiPop { from { opacity: 0; transform: scale(0.6) translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes aiSnow { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--drift, 20px), 105vh, 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    #adventIntro, #adventIntro * { animation: none !important; transition: none !important; }
+    #adventIntro .flake { display: none; }
+  }
   .progBar { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
   .progBar div { height: 100%; background: linear-gradient(90deg, var(--teal-dark), var(--teal)); border-radius: 999px; }
   .articleBody { font-size: 0.95rem; line-height: 1.6; }
@@ -444,6 +498,41 @@ const T = {
     sleep_mood_need: "Log sleep and mood on the same day a few more times to see how they connect.",
     sleep_mood_progress: "days logged so far", sleep_mood_log_btn: "Log sleep",
     sleep_mood_novar: "Your sleep has been very consistent so far, so there's nothing to compare yet.",
+    advent_intro_title: "The advent calendar is here", advent_intro_sub: "One small door a day until Christmas Day. Here's today's.", advent_intro_continue: "Continue",
+    advent_k_act: "Today's challenge", advent_k_ask: "A question for you", advent_k_try: "Try it now", advent_k_fact: "Did you know?", advent_community: "Go to Community",
+    advent_k_btn_try: "Try it", advent_k_btn_ask: "Answer", advent_k_btn_fact: "Read more",
+    advent_answer_ph: "A few words. Only you can see this.", advent_save_journal: "Save to journal", advent_source: "Source",
+    advent_label: "Advent calendar", advent_door: "Door", advent_ready: "is ready for you.",
+    advent_open_btn: "Open door", advent_all_btn: "All doors", advent_grid_sub: "One small door a day until Christmas Day. Missed one? Open it now.",
+    advent_do_exercise: "Do the exercise", advent_read: "Read", advent_helplines: "See helplines",
+    advent_doors: [
+      {"k":"act","t":"One evening that's yours","x":"December asks a lot: be there for everyone, keep it together, make it nice. This calendar asks for less, a few minutes a day for you. Start now: pick one evening this month that's yours, and put it in your calendar."},
+      {"k":"ask","t":"The day you're dreading","x":"Naming it early takes away some of its power, and gives you time to plan.","q":"Which day this month are you dreading most, and what exactly about it?"},
+      {"k":"fact","t":"Name it to tame it","x":"Putting a feeling into words calms the brain. In UCLA brain scans, simply naming an emotion lowered activity in the amygdala, the brain's alarm system. Try it once today: 'I'm stressed.' 'I'm dreading this.'","src":{"name":"UCLA, Lieberman et al.","url":"https://newsroom.ucla.edu/releases/Putting-Feelings-Into-Words-Produces-8047"}},
+      {"k":"act","t":"Before the party","x":"The first Friday of party season. Decide before you go: how many drinks, and what time you head home. Say the number out loud."},
+      {"k":"try","t":"One minute of box breathing","x":"For when the weekend fills up faster than you'd like.","s":["Breathe in through your nose for 4 seconds.","Hold for 4.","Breathe out slowly for 4.","Hold for 4. Do four rounds."]},
+      {"k":"fact","t":"Go and get the light","x":"A 2023 review of 218 studies found that exercise works as well as medication for mild to moderate depression. In December you have to go and get the light yourself, so make it a 20-minute walk before noon.","src":{"name":"British Journal of Sports Medicine, 2023","url":"https://www.hcplive.com/view/exercise-may-be-effective-therapy-for-alleviating-depression-symptoms"}},
+      {"k":"act","t":"Money","x":"Set a limit for what Christmas can cost this year, and tell the people who need to know. Money stress weighs more when it's kept secret."},
+      {"k":"fact","t":"Sleep goes first","x":"After a short night, emotional reactivity can jump by around 60%, according to UC Berkeley's sleep lab. Late nights stack up in December. Pick two nights this week to be in bed on time.","src":{"name":"UC Berkeley Sleep Lab","url":"https://newsarchive.berkeley.edu/news/media/releases/2007/10/22_sleeploss.shtml"}},
+      {"k":"ask","t":"A good December","x":"Most of us plan the presents and the food. Few of us plan how we want to feel.","q":"If this December went well, what would be different by the 31st?"},
+      {"k":"try","t":"Shoulders down","x":"December has a way of settling in your shoulders. Thirty seconds:","s":["Roll your shoulders back ten times.","Unclench your jaw and let your shoulders drop.","Three slow breaths, longer out than in."]},
+      {"k":"ask","t":"An honest count","x":"Another party Friday. No judgement here, just a number.","q":"How many drinks has it been so far this month, and how do you feel about that number?"},
+      {"k":"act","t":"Five minutes in the Community","x":"Spend five minutes in the Community today. Read what other men are carrying, and if something hits home, leave a short reply. It matters more than you think."},
+      {"k":"act","t":"Do nothing","x":"Thirty minutes today with no scrolling, no chores and no plan. Just nothing. It counts."},
+      {"k":"fact","t":"Friends are health","x":"Harvard's study of adult life, running for over 80 years, found that close relationships predict health and happiness later in life better than money or status. Send one friend a message today, even just 'thinking of you'.","src":{"name":"Harvard Study of Adult Development","url":"https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"}},
+      {"k":"act","t":"Family","x":"Who in your family takes the most energy? Decide now how much time you'll spend with them, and stick to it."},
+      {"k":"try","t":"Before you walk in","x":"Two minutes before any family gathering:","s":["Find a quiet spot: the car, the bathroom, the stairwell.","Breathe out slower than you breathe in, four times.","Name the one topic most likely to set you off, and decide now how you'll step around it."]},
+      {"k":"ask","t":"What you're putting down","x":"Not a resolution. Just something you're done dragging along.","q":"What's one thing you'd like to stop carrying into the new year?"},
+      {"k":"act","t":"Give an hour","x":"Offer an hour to someone who could use it: a neighbour, an older relative, a friend who's moving."},
+      {"k":"ask","t":"Someone missing","x":"If someone is missing from your table this year, read the article before the day comes.","q":"Is there someone you'll miss this Christmas? Write one thing you'd tell them."},
+      {"k":"act","t":"The men who shaped you","x":"Who shaped the man you are? A dad, a grandfather, a coach, an uncle. Tell them, or tell someone about them. Today is a good day for a phone call."},
+      {"k":"act","t":"The turn","x":"Today is the darkest day of the year. From tomorrow, the days start getting longer again. Step outside for a few minutes and mark it."},
+      {"k":"act","t":"One honest sentence","x":"When someone asks how you're doing over the holidays, try one honest sentence instead of 'fine'. 'Honestly, it's been a heavy year' is enough."},
+      {"k":"act","t":"Your place","x":"Find somewhere you can step away to over the holidays: a walk, a room, the car. And remember, help is only a call away, even on Christmas Eve."},
+      {"k":"act","t":"Christmas Eve","x":"However tonight looks, you made it this far. That counts. And if the evening gets quiet, the Community is open tonight too. Say hello, or just read."},
+      {"k":"act","t":"Christmas Day","x":"Merry Christmas. If today is loud, find five quiet minutes for yourself. If it's quiet, send one person a short message. You don't have to feel any particular way today."}
+    ],
+    xmas_help_label: "The holidays", xmas_help_text: "Christmas can be heavy, even when it looks fine from the outside. The crisis lines are there through the holidays, and many are open day and night, Christmas Eve included.",
     nov_promo_label: "November · Men's health month",
     nov_promo_text: "30 small steps: one concrete action a day for your body, your mind and the people around you. Just a few minutes each day.",
     nov_promo_btn: "Start the programme", steps_todays_step: "Today's step", steps_done_btn: "Done",
@@ -483,6 +572,8 @@ const T = {
     ex_reach_title: "Send one message", ex_reach_desc: "Break the silence with one person",
     ex_panic_title: "Panic countdown", ex_panic_desc: "An anchor when panic hits",
     ex_compassion_title: "Self-compassion break", ex_compassion_desc: "For when you're being your own worst critic",
+    ex_party_title: "Before the Christmas party", ex_party_desc: "A plan for the drinks before the night starts",
+    ex_family_title: "Before the family dinner", ex_family_desc: "Two minutes to steady yourself before you walk in",
     journal_title: "📓 Journal", journal_ph: "What's on your mind today?", save: "Save",
     previous_entries: "PREVIOUS ENTRIES", saved_to_journal: "Saved to your journal.",
     sleep_title: "💤 Sleep and energy", hours_slept: "Hours of sleep last night", energy_today: "Energy level today",
@@ -544,7 +635,9 @@ const T = {
     ex_anger_steps: ["Stop. Don't say the next thing yet.", "Unclench your jaw. Drop your shoulders.", "Breathe out for longer than you breathe in, four times.", "Name what's under the anger, just to yourself: hurt, tired, unheard, scared?", "If you can, step away for two minutes before you speak.", "When you're ready: say what you need, not what's wrong with them."],
     ex_reach_steps: ["Think of one person who'd want to hear from you, even if it's been a while.", "You don't need the right words. 'Thinking of you' is enough to start.", "Open the chat. Don't overthink the wording.", "Write one honest line. It doesn't have to be deep.", "Send it before you talk yourself out of it.", "Whatever happens next, you already did the hard part."],
     ex_panic_steps: ["This doesn't last forever. Panic peaks within minutes, then it drops. Every time.", "Feet flat on the floor. Press down. Feel it hold you up.", "Breathe out twice as long as you breathe in. Don't force the next breath in.", "Tell yourself: this is fear, not danger. Your body is sounding a false alarm.", "Let the wave rise and fall. You don't have to fight it, just outlast it.", "When it eases, sit for one more minute before you decide anything."],
-    ex_compassion_steps: ["Notice the voice in your head right now. Would you talk to a friend like that?", "Say it plainly: this is a hard moment. That's allowed.", "You're not the only man who's felt this way. It's far more common than it seems.", "Put a hand on your chest or arm, just for a few seconds.", "Ask yourself: what do I actually need to hear right now?", "Say that to yourself, even if it feels strange."],
+    ex_party_steps: ["Decide before you go: how many drinks, and what time you'll head home. Say the number out loud.", "Plan something alcohol-free for in between. One glass of water between each drink is enough.", "Pick one person you'll actually talk to tonight, not just shout over the music with.", "If the urge for 'one more' hits, treat it like a wave. It builds, peaks and fades within minutes if you don't feed it.", "Have your exit line ready: 'I'm heading off, early start tomorrow.' No further explanation needed.", "Tomorrow, log your mood. Notice how sticking to the plan felt, not just how the night went."],
+    ex_family_steps: ["Find two minutes alone before you walk in. The car, the bathroom, the stairwell.", "Breathe out slowly, longer than you breathe in. Four times.", "Name the topic or person most likely to set you off tonight. Naming it takes away some of its power.", "Decide now what you'll do if it happens: change the subject, step outside, or say 'let's not do this today'.", "Pick one thing you actually want from tonight. A good conversation with one person is enough.", "You can't control how they act. You can control how long you stay in it."],
+    ex_compassion_steps: ["Notice the voice in your head right now. Would you talk toa friend like that?", "Say it plainly: this is a hard moment. That's allowed.", "You're not the only man who's felt this way. It's far more common than it seems.", "Put a hand on your chest or arm, just for a few seconds.", "Ask yourself: what do I actually need to hear right now?", "Say that to yourself, even if it feels strange."],
     prog_sleep_title: "Better sleep", prog_sleep_desc: "Wind down your evenings and build a sleep routine that sticks.",
     prog_transition_title: "Handling transitions", prog_transition_desc: "Stay steady through a job change, a breakup or another big shift.",
     prog_confidence_title: "Confidence and performance", prog_confidence_desc: "Build confidence at work, in sport and in life.",
@@ -666,6 +759,8 @@ const T = {
     art_a18_body: ["The period right after a separation, especially with reduced time with your kids, is one of the loneliest a man can go through. The house is quieter. The routines that structured your week are gone.", "It's common to lose touch with mutual friends too. Not because they've chosen sides, but because the shared context that made plans easy has disappeared.", "A standing plan, even a small one, gives an otherwise empty week a shape again while everything else is unsettled.", "Rebuilding a social life from scratch as an adult takes real effort. Not because you did anything wrong, but because the ease that used to be there is gone for now. It's worth putting the effort in anyway."],
     art_a19_title: "How to actually make friends as an adult", art_a19_cat: "Friendship",
     art_a19_body: ["Fifteen percent of men report having no close friends at all, up from three percent in 1990. That's not a personal failing. It's a structural one: adult life just stops generating the settings that make friendship happen automatically.", "Making friends as an adult takes something children get for free: repeated, unplanned contact over time. That means it has to be built on purpose now, usually through some kind of regular activity, not a single big effort.", "The fastest path is rarely a new stranger. It's often reactivating someone you already know but drifted away from: a former colleague, an old teammate, someone from the old friend group. One text is a lower bar than it feels.", "Consistency beats intensity. Showing up to the same five-a-side game or the same Thursday coffee for three months does more than one deep three-hour conversation that never repeats."],
+    art_a20_title: "When someone is missing at Christmas", art_a20_cat: "Grief",
+    art_a20_body: ["Christmas is built around who's at the table. When someone is missing, through death, divorce or distance, the gap is louder in December than in any other month.", "Grief often hits hardest in the run-up, not on the day itself: the decorations, the songs, the traditions you used to share. That's normal, and it doesn't mean you're going backwards.", "It can help to decide in advance how you'll mark the person who's missing. A candle, a toast, a story, a walk somewhere that mattered. Giving the grief a place often makes the rest of the day easier to be in.", "You're allowed to change traditions, skip what hurts too much, or leave early. And if someone else at the table is grieving too, a short 'I miss him too' can mean more than you think."],
     myth_1_myth: "Real men handle things themselves.", myth_1_fact: "Asking for help takes more confidence than pretending everything's fine. Most men who've done it say their only regret is waiting so long.",
     myth_2_myth: "Talking about problems makes them bigger.", myth_2_fact: "Research shows the opposite: putting feelings into words reduces activity in the brain's alarm system.",
     myth_3_myth: "Therapy is for people in crisis.", myth_3_fact: "Mental training works like physical training. It's most effective before things become acute.",
@@ -773,6 +868,10 @@ const T = {
     bug_title: "Report a bug", bug_sub: "Tell us what happened and we'll look into it.", bug_ph: "What happened? What did you expect to happen?",
     bug_send: "Send report", bug_sending: "Sending…", bug_empty: "Please describe the problem first.", bug_sent: "Thanks. Your report has been sent.", bug_failed: "Couldn't send. Please try again.",
     home_question_see: "See answers",
+    support_card_title: "Support Together", support_card_text: "Together is free, with no ads and no tracking. If it helps you, a small tip helps keep it running.",
+    support_btn: "Support the app", support_title: "Support Together", support_sub: "A one-time tip, paid through Apple. It doesn't unlock anything. Everything stays free for everyone.",
+    tip_labels: ["Buy me a coffee", "Keep it going", "A big thank you"],
+    support_unavailable: "Tips aren't available right now. Please try again later.", support_thanks: "Thank you. It genuinely helps.", support_failed: "Something went wrong. Please try again.",
     share_card_title: "Know a man who could use this?", share_card_text: "Most men find help through a friend. Send him the app, no explanation needed.",
     share_app_btn: "Share Together", share_link_copied: "Link copied. Paste it into a message to a mate.",
     share_app_text: "I've been using Together, a free app for men's mental health: short exercises, a private mood log and an anonymous community. Thought it might be useful for you too.",
@@ -831,6 +930,40 @@ const T = {
     sleep_mood_need: "Registrer søvn og humør samme dag noen ganger til, så ser du hvordan de henger sammen.",
     sleep_mood_progress: "dager registrert så langt", sleep_mood_log_btn: "Registrer søvn",
     sleep_mood_novar: "Søvnen din har vært veldig jevn så langt, så det er ingenting å sammenligne ennå.",
+    advent_intro_title: "Julekalenderen er her", advent_intro_sub: "Én liten luke om dagen fram til julaften. Her er dagens.", advent_intro_continue: "Fortsett",
+    advent_k_act: "Dagens utfordring", advent_k_ask: "Et spørsmål til deg", advent_k_try: "Prøv nå", advent_k_fact: "Visste du?", advent_community: "Gå til Fellesskap",
+    advent_k_btn_try: "Prøv", advent_k_btn_ask: "Svar", advent_k_btn_fact: "Les mer",
+    advent_answer_ph: "Noen få ord. Bare du ser dette.", advent_save_journal: "Lagre i dagboken", advent_source: "Kilde",
+    advent_label: "Julekalender", advent_door: "Luke", advent_ready: "er klar for deg.",
+    advent_open_btn: "Åpne luke", advent_all_btn: "Alle luker", advent_grid_sub: "Én liten luke om dagen fram til julaften. Gikk du glipp av en? Åpne den nå.",
+    advent_do_exercise: "Gjør øvelsen", advent_read: "Les", advent_helplines: "Se hjelpetelefoner",
+    advent_doors: [
+      {"k":"act","t":"Én kveld som er din","x":"Desember krever mye: vær der for alle, hold det sammen, gjør det fint. Denne kalenderen ber om mindre, noen få minutter om dagen for deg. Start nå: velg én kveld denne måneden som er din, og legg den inn i kalenderen."},
+      {"k":"ask","t":"Dagen du gruer deg til","x":"Å sette navn på den tidlig tar bort litt av kraften, og gir deg tid til å planlegge.","q":"Hvilken dag denne måneden gruer du deg mest til, og hva er det egentlig ved den?"},
+      {"k":"fact","t":"Sett ord på det","x":"Å sette ord på en følelse roer hjernen. I hjerneskanninger ved UCLA ga det å bare navngi en følelse mindre aktivitet i amygdala, hjernens alarmsystem. Prøv én gang i dag: «Jeg er stresset.» «Jeg gruer meg til dette.»","src":{"name":"UCLA, Lieberman et al.","url":"https://newsroom.ucla.edu/releases/Putting-Feelings-Into-Words-Produces-8047"}},
+      {"k":"act","t":"Før julebordet","x":"Første fredag i julebordsesongen. Bestem deg før du går: hvor mange glass, og når du drar hjem. Si tallet høyt."},
+      {"k":"try","t":"Ett minutt boks-pust","x":"For når helgen fylles opp fortere enn du vil.","s":["Pust inn gjennom nesen i 4 sekunder.","Hold i 4.","Pust sakte ut i 4.","Hold i 4. Gjør fire runder."]},
+      {"k":"fact","t":"Gå og hent lyset","x":"En gjennomgang av 218 studier fra 2023 fant at trening virker like godt som medisiner mot mild til moderat depresjon. I desember må du hente lyset selv, så gjør det til en tur på 20 minutter før lunsj.","src":{"name":"British Journal of Sports Medicine, 2023","url":"https://www.hcplive.com/view/exercise-may-be-effective-therapy-for-alleviating-depression-symptoms"}},
+      {"k":"act","t":"Penger","x":"Sett et tak for hva julen kan koste i år, og si det til dem som trenger å vite det. Pengestress tynger mer når det holdes hemmelig."},
+      {"k":"fact","t":"Søvnen ryker først","x":"Etter en kort natt kan den følelsesmessige reaktiviteten øke med rundt 60 prosent, ifølge søvnlaboratoriet ved UC Berkeley. Sene kvelder hoper seg opp i desember. Velg to kvelder denne uken der du legger deg i tide.","src":{"name":"UC Berkeley Sleep Lab","url":"https://newsarchive.berkeley.edu/news/media/releases/2007/10/22_sleeploss.shtml"}},
+      {"k":"ask","t":"En god desember","x":"De fleste planlegger gavene og maten. Få planlegger hvordan de vil ha det.","q":"Hvis denne desember gikk bra, hva ville vært annerledes den 31.?"},
+      {"k":"try","t":"Skuldrene ned","x":"Desember har en tendens til å sette seg i skuldrene. Tretti sekunder:","s":["Rull skuldrene bakover ti ganger.","Slipp kjeven og la skuldrene falle.","Tre rolige pust, lenger ut enn inn."]},
+      {"k":"ask","t":"En ærlig telling","x":"Enda en julebordsfredag. Ingen dom her, bare et tall.","q":"Hvor mange glass har det blitt så langt denne måneden, og hva tenker du om det tallet?"},
+      {"k":"act","t":"Fem minutter i Fellesskap","x":"Bruk fem minutter i Fellesskap i dag. Les hva andre menn bærer på, og hvis noe treffer deg, legg igjen et kort svar. Det betyr mer enn du tror."},
+      {"k":"act","t":"Gjør ingenting","x":"Tretti minutter i dag uten scrolling, uten husarbeid og uten plan. Bare ingenting. Det teller."},
+      {"k":"fact","t":"Venner er helse","x":"Harvards studie av voksenlivet, som har pågått i over 80 år, fant at nære relasjoner forutsier helse og lykke senere i livet bedre enn penger eller status. Send en melding til én venn i dag, selv om det bare er «tenkte på deg».","src":{"name":"Harvard Study of Adult Development","url":"https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"}},
+      {"k":"act","t":"Familien","x":"Hvem i familien tar mest energi? Bestem nå hvor mye tid du skal bruke sammen med dem, og hold deg til det."},
+      {"k":"try","t":"Før du går inn","x":"To minutter før ethvert familieselskap:","s":["Finn et stille sted: bilen, badet, trappeoppgangen.","Pust saktere ut enn inn, fire ganger.","Sett navn på det ene temaet som mest sannsynlig trigger deg, og bestem nå hvordan du skal styre unna."]},
+      {"k":"ask","t":"Det du legger fra deg","x":"Ikke et nyttårsforsett. Bare noe du er ferdig med å slepe på.","q":"Hva er én ting du vil slutte å bære med deg inn i det nye året?"},
+      {"k":"act","t":"Gi en time","x":"Tilby en time til noen som kan trenge det: en nabo, en eldre slektning, en venn som skal flytte."},
+      {"k":"ask","t":"Når noen mangler","x":"Hvis noen mangler rundt bordet i år, les artikkelen før dagen kommer.","q":"Er det noen du kommer til å savne i jula? Skriv én ting du ville sagt til dem."},
+      {"k":"act","t":"Mennene som formet deg","x":"Hvem formet mannen du er? En far, en bestefar, en trener, en onkel. Si det til dem, eller fortell noen om dem. I dag er en god dag for en telefon."},
+      {"k":"act","t":"Snuen","x":"I dag er årets mørkeste dag. Fra i morgen blir dagene lengre igjen. Gå ut noen minutter og marker det."},
+      {"k":"act","t":"Én ærlig setning","x":"Når noen spør hvordan du har det i jula, prøv én ærlig setning i stedet for «bra». «Ærlig talt har det vært et tungt år» holder."},
+      {"k":"act","t":"Fristedet ditt","x":"Finn et sted du kan trekke deg tilbake til i høytiden: en tur, et rom, bilen. Og husk at hjelpen bare er en telefon unna, også på julaften."},
+      {"k":"act","t":"Julaften","x":"Uansett hvordan kvelden blir, har du kommet deg hit. Det teller. Og blir kvelden stille, er Fellesskapet åpent i kveld også. Si hei, eller bare les."}
+    ],
+    xmas_help_label: "Høytiden", xmas_help_text: "Julen kan være tung, også når den ser fin ut utenfra. Hjelpetelefonene er der gjennom hele høytiden, og mange er åpne døgnet rundt, også på julaften.",
     nov_promo_label: "November · Måneden for menns helse",
     nov_promo_text: "Start 30 små steg: én konkret handling om dagen, for kroppen, hodet og menneskene rundt deg. Noen få minutter om dagen.",
     nov_promo_btn: "Start programmet", steps_todays_step: "Dagens steg", steps_done_btn: "Gjort",
@@ -870,6 +1003,8 @@ const T = {
     ex_reach_title: "Send én melding", ex_reach_desc: "Bryt stillheten med én person",
     ex_panic_title: "Panikk-nedtelling", ex_panic_desc: "Et holdepunkt når panikken slår til",
     ex_compassion_title: "Selvmedfølelse-pause", ex_compassion_desc: "Når du er din egen strengeste dommer",
+    ex_party_title: "Før julebordet", ex_party_desc: "En plan for drikkingen før kvelden starter",
+    ex_family_title: "Før familiemiddagen", ex_family_desc: "To minutter for å finne roen før du går inn",
     journal_title: "📓 Dagbok", journal_ph: "Hva tenker du på i dag?", save: "Lagre",
     previous_entries: "TIDLIGERE NOTATER", saved_to_journal: "Lagret i dagboken din.",
     sleep_title: "💤 Søvn og energi", hours_slept: "Timer sovet i natt", energy_today: "Energinivå i dag",
@@ -931,6 +1066,8 @@ const T = {
     ex_anger_steps: ["Stopp. Ikke si det neste du tenker på ennå.", "Slipp kjeven. Senk skuldrene.", "Pust lenger ut enn du puster inn, fire ganger.", "Sett ord på det som ligger under sinnet, bare for deg selv: sårhet, slitenhet, følelsen av å ikke bli hørt, redsel?", "Gå unna i to minutter før du sier noe, hvis du kan.", "Når du er klar: si hva du trenger, ikke hva som er galt med dem."],
     ex_reach_steps: ["Tenk på én person som ville satt pris på å høre fra deg, selv om det er lenge siden.", "Du trenger ikke de riktige ordene. «Tenker på deg» er nok til å starte.", "Åpne meldingen. Ikke tenk deg i hjel på formuleringen.", "Skriv én ærlig linje. Den trenger ikke være dyp.", "Send den før du rekker å snakke deg selv fra det.", "Uansett hva som skjer videre, har du allerede gjort den vanskeligste delen."],
     ex_panic_steps: ["Dette varer ikke evig. Panikk topper seg i løpet av noen minutter, og synker igjen. Hver gang.", "Plant begge føttene i gulvet. Press ned. Kjenn at det bærer deg.", "Pust ut dobbelt så lenge som du puster inn. Ikke press det neste innpustet.", "Si til deg selv: dette er frykt, ikke fare. Kroppen overreagerer bare.", "La bølgen bygge seg opp og legge seg. Du trenger ikke kjempe mot den, bare holde ut.", "Når det løsner, sitt et minutt til før du bestemmer deg for noe."],
+    ex_party_steps: ["Bestem deg før du går: hvor mange glass, og når du skal gå hjem. Si tallet høyt.", "Planlegg noe alkoholfritt innimellom. Ett glass vann mellom hver drink holder.", "Velg én person du faktisk skal snakke med i kveld, ikke bare rope til over musikken.", "Hvis trangen til «én til» kommer, se på den som en bølge. Den bygger seg opp, topper seg og ebber ut i løpet av minutter hvis du ikke mater den.", "Ha avskjedsreplikken klar: «Jeg drar nå, tidlig dag i morgen.» Du trenger ikke forklare mer.", "I morgen, registrer humøret. Legg merke til hvordan det kjentes å holde planen, ikke bare hvordan kvelden ble."],
+    ex_family_steps: ["Finn to minutter alene før du går inn. Bilen, badet, trappeoppgangen.", "Pust sakte ut, lenger enn du puster inn. Fire ganger.", "Sett navn på temaet eller personen som mest sannsynlig trigger deg i kveld. Å sette ord på det tar bort litt av kraften.", "Bestem nå hva du gjør hvis det skjer: bytt tema, gå ut en tur, eller si «la oss ikke ta det i dag».", "Velg én ting du faktisk vil ha ut av kvelden. En god samtale med én person holder.", "Du kan ikke styre hvordan de oppfører seg. Du kan styre hvor lenge du blir stående i det."],
     ex_compassion_steps: ["Legg merke til stemmen i hodet ditt akkurat nå. Ville du snakket sånn til en venn?", "Si det rett ut: dette er et tungt øyeblikk. Det er lov.", "Du er ikke den eneste mannen som noen gang har følt dette. Det er vanligere enn det føles som.", "Legg en hånd på brystet eller armen, bare i noen sekunder.", "Spør deg selv: hva trenger jeg egentlig å høre akkurat nå?", "Si det til deg selv, selv om det føles rart."],
     prog_sleep_title: "Bedre søvn", prog_sleep_desc: "Roe ned kveldene og bygg en søvnrutine som varer.",
     prog_transition_title: "Håndtere overganger", prog_transition_desc: "Stå stødig gjennom jobbskifte, brudd, eller andre store endringer.",
@@ -1053,6 +1190,8 @@ const T = {
     art_a18_body: ["Perioden rett etter et samlivsbrudd, særlig med redusert tid med barna, er en av de ensomste en mann kan gå gjennom. Huset er stillere. Rutinene som ga uken struktur, er borte.", "Det er vanlig å miste kontakt med felles venner også, ikke fordi de har tatt parti, men fordi den felles sammenhengen som gjorde det lett å møtes, er borte.", "En fast avtale, selv en liten en, gir en ellers tom uke form igjen mens alt annet er urolig.", "Å bygge opp et sosialt liv fra bunnen som voksen tar reelt arbeid. Ikke fordi du gjorde noe galt, men fordi letheten som pleide å være der, er borte for nå. Det er verdt å legge inn innsatsen likevel."],
     art_a19_title: "Hvordan faktisk få venner som voksen", art_a19_cat: "Vennskap",
     art_a19_body: ["Femten prosent av menn oppgir at de ikke har noen nære venner i det hele tatt, opp fra tre prosent i 1990. Det er ikke en personlig svikt, det er en strukturell en: voksenlivet slutter rett og slett å skape de naturlige situasjonene som gjør at vennskap oppstår av seg selv.", "Å få venner som voksen krever noe barn får gratis: gjentatt, ikke-planlagt kontakt over tid. Det betyr at det må bygges med vilje nå, som regel gjennom en fast aktivitet, ikke ett stort forsøk.", "Den raskeste veien er sjelden en ny fremmed. Det er ofte å gjenoppta kontakt med noen du allerede kjenner, men har mistet kontakten med, en tidligere kollega, en gammel lagkamerat, noen fra den gamle vennegjengen. Én tekstmelding er en lavere terskel enn det føles som.", "Konsekvens slår intensitet. Å møte opp på samme fotballtrening eller samme torsdagskaffe i tre måneder gjør mer enn én dyp, tre timer lang samtale som aldri gjentas."],
+    art_a20_title: "Når noen mangler i jula", art_a20_cat: "Sorg",
+    art_a20_body: ["Julen er bygget rundt hvem som sitter rundt bordet. Når noen mangler, enten det er på grunn av død, samlivsbrudd eller avstand, merkes tomrommet sterkere i desember enn i noen annen måned.", "Sorgen slår ofte hardest inn i forkant, ikke på selve dagen: pynten, sangene, tradisjonene dere pleide å dele. Det er normalt, og det betyr ikke at du går bakover.", "Det kan hjelpe å bestemme på forhånd hvordan du vil markere den som mangler. Et lys, en skål, en historie, en tur til et sted som betydde noe. Når sorgen får en plass, blir resten av dagen ofte lettere å være i.", "Du har lov til å endre tradisjoner, droppe det som gjør for vondt, eller gå tidlig. Og hvis noen andre rundt bordet også sørger, kan et kort «jeg savner ham også» bety mer enn du tror."],
     myth_1_myth: "Ekte menn ordner ting selv.", myth_1_fact: "Å be om hjelp krever mer selvtillit enn å late som alt er fint. De fleste som har gjort det angrer bare på at de ventet så lenge.",
     myth_2_myth: "Å snakke om problemer gjør dem større.", myth_2_fact: "Forskning viser det motsatte: å sette ord på følelser reduserer aktiviteten i hjernens alarmsystem.",
     myth_3_myth: "Terapi er for folk i krise.", myth_3_fact: "Mental trening fungerer som fysisk trening. Den er mest effektiv før ting blir akutt.",
@@ -1160,6 +1299,10 @@ const T = {
     bug_title: "Meld fra om en feil", bug_sub: "Fortell hva som skjedde, så ser vi på det.", bug_ph: "Hva skjedde? Hva forventet du skulle skje?",
     bug_send: "Send rapport", bug_sending: "Sender…", bug_empty: "Beskriv problemet først.", bug_sent: "Takk. Rapporten er sendt.", bug_failed: "Kunne ikke sende. Prøv igjen.",
     home_question_see: "Se svar",
+    support_card_title: "Støtt Together", support_card_text: "Together er gratis, uten reklame og uten sporing. Hjelper appen deg, kan et lite tips hjelpe den å holde seg i gang.",
+    support_btn: "Støtt appen", support_title: "Støtt Together", support_sub: "Et engangsbeløp, betalt via Apple. Det låser ikke opp noe. Alt forblir gratis for alle.",
+    tip_labels: ["Spander en kaffe", "Hold det i gang", "En stor takk"],
+    support_unavailable: "Det går ikke å gi tips akkurat nå. Prøv igjen senere.", support_thanks: "Tusen takk. Det hjelper virkelig.", support_failed: "Noe gikk galt. Prøv igjen.",
     share_card_title: "Kjenner du en mann som kunne trengt dette?", share_card_text: "De fleste menn finner hjelp gjennom en venn. Send ham appen, du trenger ikke forklare noe.",
     share_app_btn: "Del Together", share_link_copied: "Lenken er kopiert. Lim den inn i en melding til en kompis.",
     share_app_text: "Jeg har brukt Together, en gratis app for menns psykiske helse: korte øvelser, en privat humørlogg og et anonymt fellesskap. Tenkte den kunne være nyttig for deg også.",
@@ -1292,6 +1435,9 @@ const EXERCISES = [
     steps: ["This doesn't last forever. Panic peaks within minutes, then it drops. Every time.", "Feet flat on the floor. Press down. Feel it hold you up.", "Breathe out twice as long as you breathe in. Don't force the next breath in.", "Tell yourself: this is fear, not danger. Your body is sounding a false alarm.", "Let the wave rise and fall. You don't have to fight it, just outlast it.", "When it eases, sit for one more minute before you decide anything."] },
   { id: "compassion", icon: "\u{1FAF6}", title: "Self-compassion break", desc: "For when you're your own worst critic", min: 5, type: "guided",
     steps: ["Notice the voice in your head right now. Would you talk to a friend like that?", "Say it plainly: this is a hard moment. That's allowed.", "You're not the only man who's felt this way. It's far more common than it seems.", "Put a hand on your chest or arm, just for a few seconds.", "Ask yourself: what do I actually need to hear right now?", "Say that to yourself, even if it feels strange."] },
+  // Text for these two lives only in the T dictionaries (ex_party_*, ex_family_*), like everything rendered.
+  { id: "party", icon: "\u{1F942}", title: "Before the Christmas party", desc: "A plan for the drinks before the night starts", min: 3, type: "guided" },
+  { id: "family", icon: "\u{1F56F}\u{FE0F}", title: "Before the family dinner", desc: "Two minutes to steady yourself before you walk in", min: 3, type: "guided" },
 ];
 
 const PROGRAMS = [
@@ -1689,6 +1835,7 @@ const ARTICLES = [
     body: ["The period right after a separation, especially with reduced time with your kids, is one of the loneliest a man can go through. The house is quieter. The routines that structured your week are gone.", "It's common to lose touch with mutual friends too. Not because they've chosen sides, but because the shared context that made plans easy has disappeared.", "A standing plan, even a small one, gives an otherwise empty week a shape again while everything else is unsettled.", "Rebuilding a social life from scratch as an adult takes real effort. Not because you did anything wrong, but because the ease that used to be there is gone for now. It's worth putting the effort in anyway."] },
   { id: "a19", icon: "\u{1FAC2}", title: "How to actually make friends as an adult", min: 3, cat: "Friendship", program: "loneliness", url: "https://www.americansurveycenter.org/why-mens-social-circles-are-shrinking/",
     body: ["Fifteen percent of men report having no close friends at all, up from three percent in 1990. That's not a personal failing. It's a structural one: adult life just stops generating the settings that make friendship happen automatically.", "Making friends as an adult takes something children get for free: repeated, unplanned contact over time. That means it has to be built on purpose now, usually through some kind of regular activity, not a single big effort.", "The fastest path is rarely a new stranger. It's often reactivating someone you already know but drifted away from: a former colleague, an old teammate, someone from the old friend group. One text is a lower bar than it feels.", "Consistency beats intensity. Showing up to the same five-a-side game or the same Thursday coffee for three months does more than one deep three-hour conversation that never repeats."] },
+  { id: "a20", icon: "\u{1F56F}\u{FE0F}", title: "When someone is missing at Christmas", min: 2, cat: "Grief", program: "grief" },
 ];
 
 const MYTHS = [
@@ -1962,6 +2109,55 @@ async function initRevenueCat() {
     if (IS_PRO) render();
   } catch(e) { console.warn('RevenueCat:', e); }
 }
+/* ---------- Support the app: optional one-off tips ----------
+   Consumable in-app purchases in the RevenueCat offering "tips". A tip unlocks nothing.
+   RevenueCat is configured only when someone opens the support sheet, so nobody else
+   gets a RevenueCat ID. initRevenueCat() stays unused: it writes IS_PRO, which is now a const. */
+const TIP_OFFERING = "tips";
+let purchasesReady = false;
+async function purchasesForTips() {
+  const RC = window.Capacitor?.Plugins?.Purchases;
+  if (!RC) return null;
+  if (!purchasesReady) { await RC.configure({ apiKey: REVENUECAT_KEYS.ios }); purchasesReady = true; }
+  return RC;
+}
+async function openSupportSheet() {
+  logEvent("support_open", {});
+  openModal(`
+    <h3>${t("support_title")}</h3>
+    <div class="sub">${t("support_sub")}</div>
+    <div id="tipList"><p style="color:var(--text-soft);font-size:0.9rem">${t("loading_pricing")}</p></div>`);
+  let pkgs = [];
+  try {
+    const RC = await purchasesForTips();
+    const offerings = RC ? await RC.getOfferings() : null;
+    pkgs = (offerings?.all?.[TIP_OFFERING]?.availablePackages || []).slice().sort((a, b) => a.product.price - b.product.price);
+  } catch (e) { console.warn("Tips:", e); }
+  window._tipPkgs = pkgs;
+  const el = document.getElementById("tipList");
+  if (!el) return;
+  const labels = t("tip_labels");
+  el.innerHTML = pkgs.length
+    ? pkgs.map((p, i) => `<button class="callBtn tipBtn" onclick="buyTip(${i})"><span>${labels[i] || labels[labels.length - 1]}</span><span>${esc(p.product.priceString)}</span></button>`).join("")
+    : `<p style="color:var(--text-soft);font-size:0.9rem">${t("support_unavailable")}</p>`;
+}
+async function buyTip(i) {
+  const pkg = (window._tipPkgs || [])[i];
+  const RC = window.Capacitor?.Plugins?.Purchases;
+  if (!pkg || !RC) return;
+  document.querySelectorAll(".tipBtn").forEach(b => b.disabled = true);
+  try {
+    await RC.purchasePackage({ aPackage: pkg });
+    state.tipsGiven = (state.tipsGiven || 0) + 1; save();
+    logEvent("tip_purchase", { product: pkg.product.identifier });
+    hapticSuccess(); closeModal(); toast(t("support_thanks"));
+  } catch (e) {
+    const cancelled = e?.userCancelled || e?.code === "PURCHASE_CANCELLED" || e?.code === "1";
+    if (!cancelled) { console.warn("Tip purchase:", e); toast(t("support_failed")); }
+    document.querySelectorAll(".tipBtn").forEach(b => b.disabled = false);
+  }
+}
+
 async function purchasePro() {
   const RC = window.Capacitor?.Plugins?.Purchases;
   if (!RC) { toast(t("purchases_not_available")); return; }
@@ -1996,6 +2192,160 @@ async function restorePurchases() {
     if (IS_PRO) { closeModal(); render(); }
   } catch(e) { toast(t("could_not_restore")); }
 }
+/* ---------- December: advent calendar + holiday helplines ---------- */
+function isDecember() { return new Date().getMonth() === 11; }
+// Christmas-party season in Norway: mid-November to Epiphany. The seasonal exercises are hidden outside it.
+function isChristmasSeason() {
+  const d = new Date(), m = d.getMonth(), date = d.getDate();
+  return (m === 10 && date >= 15) || m === 11 || (m === 0 && date <= 6);
+}
+const ADVENT_LINKS = { 4: { ex: "party" }, 10: { ex: "move" }, 12: { community: true }, 16: { ex: "family" }, 19: { art: "a20" }, 23: { sos: true }, 24: { community: true }, 25: { ex: "reach" } };
+const SEASONAL_EXERCISES = new Set(["party", "family"]);
+// English (mostly US users) runs to Christmas Day like American calendars; Norwegian ends on Christmas Eve.
+function adventDoorCount() { return L() === "no" ? 24 : 25; }
+function adventToday() { const d = new Date(); return d.getMonth() === 11 && d.getDate() <= adventDoorCount() ? d.getDate() : 0; }
+// Doors are scattered like a real advent calendar. Seeded by year, so the layout is the same every time it's opened.
+function adventOrder() {
+  let seed = new Date().getFullYear() * 2654435761 >>> 0;
+  const rand = () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x ^= x + Math.imul(x ^ (x >>> 7), 61 | x); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const days = Array.from({ length: adventDoorCount() }, (_, i) => i + 1);
+  for (let i = days.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [days[i], days[j]] = [days[j], days[i]]; }
+  return days;
+}
+function adventKey(day) { return new Date().getFullYear() + "-" + day; }
+function adventIsOpened(day) { return (state.adventOpened || []).includes(adventKey(day)); }
+function adventAction(day) {
+  const l = ADVENT_LINKS[day];
+  if (!l) return "";
+  if (l.ex) return `<button class="btn small" onclick="closeModal(); openExercise('${l.ex}')">${t("advent_do_exercise")}</button>`;
+  if (l.art) return `<button class="btn small" onclick="closeModal(); openArticle('${l.art}')">${t("advent_read")}</button>`;
+  if (l.community) return `<button class="btn small" onclick="closeModal(); goTab('community')">${t("advent_community")}</button>`;
+  return `<button class="btn small" onclick="closeModal(); openSOS()">${t("advent_helplines")}</button>`;
+}
+// Past doors stay openable, so the calendar still works if the update or the user arrives a few days late.
+function markAdventOpened(day) {
+  if (adventIsOpened(day)) return;
+  const yearPrefix = new Date().getFullYear() + "-";
+  state.adventOpened = (state.adventOpened || []).filter(k => k.startsWith(yearPrefix));
+  state.adventOpened.push(adventKey(day));
+  haptic(); save(); logEvent("advent_open", { day });
+}
+// Each door has a format (k): act, ask (answer saved to the journal), try (inline steps), fact (with source).
+function adventDoor(day) { return t("advent_doors")[day - 1]; }
+function openAdventDoor(day) {
+  if (day < 1 || day > adventToday()) return;
+  markAdventOpened(day);
+  render();
+  const d = adventDoor(day);
+  const steps = d.s ? `<ol class="adventSteps">${d.s.map(x => `<li>${x}</li>`).join("")}</ol>` : "";
+  const ask = d.k === "ask" ? `<div class="adventAsk"><b>${d.q}</b>
+      <textarea id="adventAnswer" rows="3" placeholder="${t("advent_answer_ph")}"></textarea>
+      <button class="btn small" onclick="saveAdventAnswer(${day})">${t("advent_save_journal")}</button></div>` : "";
+  const src = d.src ? `<a class="adventSource" href="${d.src.url}" target="_blank" rel="noopener noreferrer">${t("advent_source")}: ${d.src.name}</a>` : "";
+  openModal(`
+    <div class="adventLabel">\u{1F384} ${t("advent_door")} ${day} &middot; ${t("advent_k_" + d.k)}</div>
+    <h3>${d.t}</h3>
+    <p style="line-height:1.6;margin:8px 0 12px">${d.x}</p>
+    ${steps}${ask}${src}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${adventAction(day)}<button class="btn small secondary" onclick="openAdventGrid()">${t("advent_all_btn")}</button></div>`);
+}
+function saveAdventAnswer(day) {
+  const ta = document.getElementById("adventAnswer");
+  if (!ta || !ta.value.trim()) return;
+  if (!state.journal) state.journal = [];
+  state.journal.push({ id: Date.now().toString(), date: todayStr(), text: adventDoor(day).q + "\n\n" + ta.value.trim() });
+  hapticSuccess(); save(); logEvent("advent_answer", { day });
+  closeModal(); toast(t("saved_to_journal"));
+}
+function openAdventGrid() {
+  const today = adventToday();
+  const cells = adventOrder().map(day => {
+    const cls = "adventCell" + (adventIsOpened(day) ? " open" : "") + (day === today ? " today" : "");
+    return day <= today
+      ? `<button class="${cls}" onclick="openAdventDoor(${day})" aria-label="${t("advent_door")} ${day}">${day}</button>`
+      : `<button class="${cls}" disabled aria-label="${t("advent_door")} ${day}">${day}</button>`;
+  }).join("");
+  openModal(`<h3>\u{1F384} ${t("advent_label")}</h3><div class="sub">${t("advent_grid_sub")}</div><div class="adventGrid" style="grid-template-columns:repeat(${adventDoorCount() === 25 ? 5 : 6}, 1fr)">${cells}</div>`);
+}
+// Full-screen welcome, shown once per year on the first app open between 1 and 24 December.
+function maybeShowAdventIntro() {
+  const day = adventToday();
+  const year = new Date().getFullYear();
+  if (!day || state.adventIntroSeen === year || document.getElementById("adventIntro")) return;
+  const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const flakes = reduced ? "" : Array.from({ length: 26 }, () => {
+    const size = (2 + Math.random() * 4).toFixed(1);
+    return `<span class="flake" style="left:${Math.round(Math.random() * 100)}%;width:${size}px;height:${size}px;--drift:${Math.round(Math.random() * 60 - 30)}px;animation-duration:${(7 + Math.random() * 8).toFixed(1)}s;animation-delay:-${(Math.random() * 12).toFixed(1)}s"></span>`;
+  }).join("");
+  const cells = adventOrder().map((d, i) => {
+    const cls = "aiCell" + (d === day ? " today" : d > day ? " future" : " past");
+    const back = d === day ? `<div class="aiBack">\u{2605}</div>` : "";
+    return `<div class="${cls}" style="animation-delay:${(0.3 + i * 0.035).toFixed(2)}s">${back}<div class="aiDoor">${d}</div></div>`;
+  }).join("");
+  const action = ADVENT_LINKS[day] ? adventAction(day).replace('class="btn small"', 'class="btn primary"').replace("closeModal();", "closeAdventIntro();") : "";
+  const ov = document.createElement("div");
+  ov.id = "adventIntro";
+  ov.setAttribute("role", "dialog");
+  ov.setAttribute("aria-label", t("advent_intro_title"));
+  ov.innerHTML = `${flakes}
+    <div class="closeRow"><button onclick="closeAdventIntro()" aria-label="${t("close")}">&#10005;</button></div>
+    <div class="aiMid">
+      <div class="aiHead">
+        <div class="aiKicker">\u{1F384} ${t("advent_label")}</div>
+        <h2>${t("advent_intro_title")}</h2>
+        <div class="aiSub">${t("advent_intro_sub")}</div>
+      </div>
+      <div class="aiGrid" style="grid-template-columns:repeat(${adventDoorCount() === 25 ? 5 : 6}, 1fr);max-width:${adventDoorCount() === 25 ? 330 : 400}px">${cells}</div>
+      <div class="aiText"><b>${t("advent_door")} ${day}: ${adventDoor(day).t}</b><p>${adventDoor(day).x}</p></div>
+    </div>
+    <div class="aiBtns">${action}<button class="btn ${action ? "light" : "primary"}" onclick="closeAdventIntro()">${t("advent_intro_continue")}</button></div>`;
+  document.getElementById("app").appendChild(ov);
+  state.adventIntroSeen = year;
+  markAdventOpened(day);
+  logEvent("advent_intro_shown", { day });
+  const openDoor = () => {
+    const cell = ov.querySelector(".aiCell.today");
+    if (cell) cell.classList.add("opened");
+    setTimeout(() => { const tx = ov.querySelector(".aiText"); if (tx) tx.classList.add("show"); }, reduced ? 0 : 650);
+  };
+  if (reduced) openDoor(); else setTimeout(openDoor, 1500);
+}
+function closeAdventIntro() {
+  const ov = document.getElementById("adventIntro");
+  if (ov) ov.remove();
+  render();
+}
+
+function adventHomeCard() {
+  const day = adventToday();
+  if (!day) return "";
+  const head = `<div class="adventLabel">\u{1F384} ${t("advent_label")} &middot; ${t("advent_door")} ${day}</div>`;
+  const allBtn = `<button class="btn small ghost" onclick="openAdventGrid()">${t("advent_all_btn")}</button>`;
+  if (!adventIsOpened(day)) {
+    return `<div class="card nudge">${head}<p>${t("advent_door")} ${day} ${t("advent_ready")}</p>
+      <div class="actions"><button class="btn small" onclick="openAdventDoor(${day})">${t("advent_open_btn")} ${day}</button>${day > 1 ? allBtn : ""}</div></div>`;
+  }
+  const d = adventDoor(day);
+  // Steps, answer box and source live in the door itself, so formats that have them get an extra button.
+  const more = ["try", "ask", "fact"].includes(d.k) ? `<button class="btn small" onclick="openAdventDoor(${day})">${t("advent_k_btn_" + d.k)}</button>` : "";
+  return `<div class="card nudge">${head}<b style="display:block;margin-bottom:4px">${d.t}</b><p>${d.x}</p>
+    <div class="actions">${more}${adventAction(day)}${allBtn}</div></div>`;
+}
+function holidayHelpCard() {
+  const d = new Date(), m = d.getMonth(), date = d.getDate();
+  if (!((m === 11 && date >= 20) || (m === 0 && date === 1))) return "";
+  const key = "xmas-help-" + (m === 0 ? d.getFullYear() - 1 : d.getFullYear());
+  if (state.dismissedNudges[key]) return "";
+  return `<div class="card nudge warm">
+    <div class="adventLabel" style="color:var(--coral)">\u{2764}\u{FE0F} ${t("xmas_help_label")}</div>
+    <p>${t("xmas_help_text")}</p>
+    <div class="actions">
+      <button class="btn small" onclick="openSOS()">${t("advent_helplines")}</button>
+      <button class="btn small ghost" onclick="dismissNudge('${key}')">${t("nudge_not_now")}</button>
+    </div>
+  </div>`;
+}
+
 function stepsHomeCard() {
   const p = PROGRAMS.find(x => x.id === "steps30");
   const ap = (state.activePrograms || []).find(x => x.id === "steps30");
@@ -2117,6 +2467,8 @@ function renderHome() {
   }
   html += `</div>`;
 
+  html += adventHomeCard();
+  html += holidayHelpCard();
   html += homeQuestionCard();
   html += stepsHomeCard();
 
@@ -2291,7 +2643,9 @@ function renderTraining() {
 
 function renderExercisesBody() {
   let html = `<h2>${t("micro_exercises")}</h2>`;
-  html += EXERCISES.map(e => {
+  const regular = EXERCISES.filter(e => !SEASONAL_EXERCISES.has(e.id));
+  const exList = isChristmasSeason() ? [...EXERCISES.filter(e => SEASONAL_EXERCISES.has(e.id)), ...regular] : regular;
+  html += exList.map(e => {
     const locked = !IS_PRO && !FREE_EXERCISE_IDS.has(e.id);
     return locked
       ? `<div class="card exCard" onclick="showProModal()" style="opacity:0.72;cursor:pointer">
@@ -3343,7 +3697,10 @@ function shuffleResearch() { researchOffset = (researchOffset + 1) % RESEARCH.le
 function renderLearnBody() {
   let html = "";
 
-  const arts = [0,1,2].map(i => ARTICLES[(articleOffset + i) % ARTICLES.length]);
+  let arts = [0,1,2].map(i => ARTICLES[(articleOffset + i) % ARTICLES.length]);
+  if (isDecember() && articleOffset === 0) {
+    arts = [ARTICLES.find(a => a.id === "a20"), ...arts.filter(a => a.id !== "a20")].slice(0, 3);
+  }
   html += `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
     <h2 style="margin:0">${t("articles_h2")}</h2>
     <button class="btn small secondary" onclick="shuffleArticles()">${t("more_btn")}</button>
@@ -3618,6 +3975,14 @@ function renderProfile() {
     <button class="btn small" style="background:#fff;color:var(--teal-dark)" onclick="shareApp('profile')">${t("share_app_btn")}</button>
     ${isNativeIOS() ? `<a href="${APP_STORE_URL}?action=write-review" target="_blank" onclick="logEvent('rate_app_tap', {})" style="display:block;margin-top:14px;color:#fff;font-size:0.82rem;opacity:0.85">⭐ ${t("rate_app_lbl")} ›<span style="display:block;font-size:0.75rem;opacity:0.8;margin-top:2px">${t("rate_app_sub")}</span></a>` : ""}
   </div>`;
+
+  if (isNativeIOS()) {
+    html += `<div class="card">
+      <div style="font-size:1rem;font-weight:600;margin-bottom:6px">\u{2615} ${t("support_card_title")}</div>
+      <div style="font-size:0.88rem;line-height:1.5;color:var(--text-soft);margin-bottom:12px">${t("support_card_text")}</div>
+      <button class="btn small" onclick="openSupportSheet()">${t("support_btn")}</button>
+    </div>`;
+  }
 
   html += `<h2>${t("safety_community_h2")}</h2><div class="card">
     <div class="setRow" onclick="showGuidelines()" style="cursor:pointer"><span>${t("community_guidelines_lbl")}</span><span style="color:var(--text-soft)">›</span></div>
@@ -4014,6 +4379,7 @@ render();
   initAnalytics();
   logScreenView(currentTab);
   setTimeout(checkICloudRestore, 1200);
+  setTimeout(maybeShowAdventIntro, 3000);
 })();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});

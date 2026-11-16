@@ -1,17 +1,18 @@
 ENGLISH APP STORE LISTING
-Paste into App Store Connect when the next version (1.0.7) is created.
+Paste into App Store Connect when the next version (1.0.8) is created.
 Name, subtitle and keywords for English are already in App Store Connect and are unchanged.
 
 === PROMOTIONAL TEXT (max 170 chars, can be changed anytime without review) ===
-November is men's health month. Answer today's question, start 30 small steps, or just check in with yourself. Free, anonymous, no account.
+December 1 to 25:
+Christmas can be heavy. Open one small door a day until Christmas Day, with tools for the office party, the family dinner and the quieter days. Free.
 
-(From December, swap to something evergreen:
-Mental health built for men. Practical tools, a new question every day and an anonymous community that gets it. Free, no account needed.)
+From December 26, swap back to the evergreen text:
+Mental health built for men. Practical tools, a new question every day and an anonymous community that gets it. Free, no account needed.
 
 === DESCRIPTION ===
 Most mental health apps aren't built for men. Together is.
 
-Practical tools, an anonymous community and straightforward support that fits how men actually think. No therapy homework, no pressure. Everything is free.
+Practical tools, an anonymous community and straightforward support that fits how men actually think. No therapy homework, no pressure. Everything is free, with no ads.
 
 WHAT'S INSIDE
 
@@ -32,9 +33,9 @@ Your moods, journal and logs are private. No account, no name, no email. Your da
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
-=== WHAT'S NEW (1.0.7) ===
-- Today's question: 60 new questions to think about or answer anonymously, now also on the Home screen. Every day in November has its own question.
-- New: Skip stones, a calm little game under Training for when your head needs a break.
-- Share Together with a mate straight from your profile.
-- Clearer, more natural wording throughout the app.
-- You can now turn off the automatic cloud backup under Profile, which also deletes it.
+=== WHAT'S NEW (1.0.8) ===
+- New: an advent calendar on the Home screen. One small door a day until Christmas Day, and you can open any you missed.
+- New exercises for the season: Before the Christmas party, and Before the family dinner.
+- New article: When someone is missing at Christmas.
+- Over the holidays, a reminder on Home of where to find help if things get heavy.
+- New: Support Together. Everything stays free with no ads, and if the app helps you, you can now leave a small tip under Profile.

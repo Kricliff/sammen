@@ -1,5 +1,5 @@
 NORSK APP STORE-LOKALISERING (Bokmål)
-Klar til å limes inn når versjon 1.0.7 opprettes i App Store Connect
+Klar til å limes inn når versjon 1.0.8 opprettes i App Store Connect
 (App Information-siden er låst til app-navn kan endres til du oppretter ny versjon).
 
 === APP NAME (17 tegn, maks 30) ===
@@ -10,10 +10,11 @@ Together for menn
 Mental trening for menn
 
 === PROMOTIONAL TEXT (maks 170, kan endres når som helst uten ny gjennomgang) ===
-November er måneden for menns helse. Svar på dagens spørsmål, start 30 små steg, eller bare sjekk inn med deg selv. Gratis, anonymt, ingen konto.
+1. til 24. desember (139 tegn):
+Julen kan være tung. Åpne én liten luke om dagen i julekalenderen, med verktøy for julebordet, familiemiddagen og de stille dagene. Gratis.
 
-(Fra desember, bytt til noe tidløst:
-Mental helse laget for menn. Praktiske verktøy, et nytt spørsmål hver dag og et anonymt fellesskap som skjønner det. Gratis, ingen konto.)
+Fra 25. desember, bytt tilbake til den tidløse teksten:
+Mental helse laget for menn. Praktiske verktøy, et nytt spørsmål hver dag og et anonymt fellesskap som skjønner det. Gratis, ingen konto.
 
 === KEYWORDS (88 tegn, maks 100) ===
 mental helse,menn,mindfulness,pust,stress,angst,coaching,selvutvikling,dagbok,fellesskap
@@ -21,7 +22,7 @@ mental helse,menn,mindfulness,pust,stress,angst,coaching,selvutvikling,dagbok,fe
 === DESCRIPTION (maks 4000 tegn) ===
 De fleste mental helse-apper er ikke laget for menn. Together er det.
 
-Praktiske verktøy, et anonymt fellesskap og rett-frem støtte som passer hvordan menn faktisk tenker. Ingen terapi-lekser, ikke noe press. Alt er gratis.
+Praktiske verktøy, et anonymt fellesskap og rett-frem støtte som passer hvordan menn faktisk tenker. Ingen terapi-lekser, ikke noe press. Alt er gratis, uten reklame.
 
 DETTE FÅR DU
 
@@ -42,12 +43,12 @@ Humør, dagbok og logger er private. Ingen konto, ikke navn, ikke e-post. Dataen
 
 Bruksvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
-=== WHAT'S NEW (1.0.7) ===
-- Dagens spørsmål: 60 nye spørsmål å tenke over eller svare anonymt på, nå også på Hjem. Hver dag i november har sitt eget spørsmål.
-- Nytt: Fiskesprett, et rolig lite spill under Trening for når hodet trenger en pause.
-- Del Together med en kompis rett fra profilen din.
-- Mange små forbedringer i tekstene i appen.
-- Du kan nå slå av den automatiske skybackupen under Profil, og da slettes den.
+=== WHAT'S NEW (1.0.8) ===
+- Nytt: julekalender på Hjem. Én liten luke om dagen fram til julaften, og du kan åpne de du har gått glipp av.
+- Nye øvelser for høytiden: Før julebordet, og Før familiemiddagen.
+- Ny artikkel: Når noen mangler i jula.
+- Gjennom høytiden minner Hjem deg på hvor du finner hjelp hvis det blir tungt.
+- Nytt: Støtt Together. Alt er fortsatt gratis og uten reklame, og hjelper appen deg, kan du nå gi et lite tips under Profil.
 (Engelsk versjon står i appstore-listing-en.txt.)
 
 === HUSK OGSÅ ===
