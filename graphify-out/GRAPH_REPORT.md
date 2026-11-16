@@ -1,16 +1,16 @@
-# Graph Report - sammen  (2026-10-23)
+# Graph Report - sammen  (2026-11-16)
 
 ## Corpus Check
-- 64 files · ~143,520 words
+- 68 files · ~370,909 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 268 nodes · 246 edges · 59 communities (39 shown, 20 thin omitted)
+- 285 nodes · 263 edges · 62 communities (42 shown, 20 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a2778f26`
+- Built from commit: `a84475d9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -58,6 +58,7 @@
 - www/assets/scripts/03-pust.md
 - www/assets/scripts/04-snu-tanken.md
 - www/assets/scripts/05-trygt-sted.md
+- register-ios-plugins.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `Together: Men's Mental Health — Claude Code Context` - 13 edges
@@ -77,19 +78,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (59 total, 20 thin omitted)
+## Communities (62 total, 20 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.12
-Nodes (16): author, bugs, url, description, homepage, keywords, license, main (+8 more)
+Cohesion: 0.11
+Nodes (17): author, bugs, url, description, homepage, keywords, license, main (+9 more)
 
 ### Community 1 - "dependencies"
 Cohesion: 0.13
 Nodes (15): @capacitor/android, @capacitor/cli, @capacitor/core, @capacitor/haptics, @capacitor/ios, @capacitor/local-notifications, dependencies, @capacitor/android (+7 more)
 
 ### Community 2 - "FirebaseAnalyticsPlugin"
-Cohesion: 0.15
-Nodes (9): CAPBridgedPlugin, CAPPlugin, FirebaseAnalyticsPlugin, CAPPluginCall, CAPPluginMethod, ICloudSyncPlugin, CAPPluginCall, CAPPluginMethod (+1 more)
+Cohesion: 0.12
+Nodes (12): CAPBridgedPlugin, CAPPlugin, AppReviewPlugin, CAPPluginCall, CAPPluginMethod, FirebaseAnalyticsPlugin, CAPPluginCall, CAPPluginMethod (+4 more)
 
 ### Community 3 - "AppDelegate"
 Cohesion: 0.15
@@ -104,8 +105,8 @@ Cohesion: 0.60
 Nodes (3): ExampleInstrumentedTest, Test, RunWith
 
 ### Community 6 - "FirebaseAnalyticsPlugin.swift"
-Cohesion: 0.29
-Nodes (5): Capacitor, FirebaseAnalytics, FirebaseCore, Foundation, UIKit
+Cohesion: 0.24
+Nodes (6): Capacitor, FirebaseAnalytics, FirebaseCore, Foundation, StoreKit, UIKit
 
 ### Community 7 - "serve.js"
 Cohesion: 0.40
@@ -171,8 +172,12 @@ Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphif
 Cohesion: 0.50
 Nodes (3): Failure handling, Ship: safe publish to origin/main, Steps
 
+### Community 59 - "register-ios-plugins.js"
+Cohesion: 0.25
+Nodes (7): added, appDir, config, configPath, fs, list, path
+
 ## Knowledge Gaps
-- **116 isolated node(s):** `FirebaseAnalytics`, `UIKit`, `FirebaseCore`, `PackageDescription`, `name` (+111 more)
+- **125 isolated node(s):** `FirebaseAnalytics`, `UIKit`, `StoreKit`, `FirebaseCore`, `PackageDescription` (+120 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **20 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -180,16 +185,16 @@ Nodes (3): Failure handling, Ship: safe publish to origin/main, Steps
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AppDelegate` connect `AppDelegate` to `FirebaseAnalyticsPlugin.swift`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.015) - this node is a cross-community bridge._
 - **Why does `ICloudSyncPlugin` connect `FirebaseAnalyticsPlugin` to `FirebaseAnalyticsPlugin.swift`?**
   _High betweenness centrality (0.009) - this node is a cross-community bridge._
-- **What connects `FirebaseAnalytics`, `UIKit`, `FirebaseCore` to the rest of the system?**
-  _116 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `FirebaseAnalytics`, `UIKit`, `StoreKit` to the rest of the system?**
+  _125 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Should `FirebaseAnalyticsPlugin` be split into smaller, more focused modules?**
+  _Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected._
 - **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
-- **Should `Together: Men's Mental Health — Claude Code Context` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._

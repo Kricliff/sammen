@@ -10,8 +10,8 @@
     "semantic_hash": "93a0df6a3bb1cb681b8b7a986c0d1447"
   },
   "android/app/build.gradle": {
-    "mtime": 1792760067.1731367,
-    "ast_hash": "4bbba707529b823139e39fe8d2e7f101",
+    "mtime": 1794815508.371524,
+    "ast_hash": "d68bd8755409373ce36978c944a9ac8b",
     "semantic_hash": ""
   },
   "android/app/capacitor.build.gradle": {
@@ -110,9 +110,9 @@
     "semantic_hash": "0d92cb44a62bc3f2d73464a2e4f9a890"
   },
   "package.json": {
-    "mtime": 1784321106.7386768,
-    "ast_hash": "a7a566af465be30c51ece33684cf5ce2",
-    "semantic_hash": "a7a566af465be30c51ece33684cf5ce2"
+    "mtime": 1794814995.7476382,
+    "ast_hash": "2fde21dab33ffa330941dab0cebb05c6",
+    "semantic_hash": ""
   },
   "serve.js": {
     "mtime": 1784322170.1149993,
@@ -225,8 +225,8 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1792760112.4106028,
-    "ast_hash": "f430df7957c2768ca959e3447e2b643e",
+    "mtime": 1794817717.1751454,
+    "ast_hash": "60b7e8615b532f5ee467cdab5a180598",
     "semantic_hash": ""
   },
   "README.md": {
@@ -234,24 +234,19 @@
     "ast_hash": "7de85a24d6402dd9bc38edd85d963655",
     "semantic_hash": ""
   },
-  "appstore-description-1.0.2.txt": {
-    "mtime": 1784905782.5756004,
-    "ast_hash": "398c1c567a71cc15938c5d094cc48a82",
-    "semantic_hash": ""
-  },
   "appstore-listing-no.txt": {
-    "mtime": 1792760103.9547212,
-    "ast_hash": "770cba4e7ef220bb39b367abe2620773",
+    "mtime": 1794817703.9210088,
+    "ast_hash": "656cae6763e22cf642534f608901e227",
     "semantic_hash": ""
   },
   "appstore-screenshots-no.html": {
-    "mtime": 1784986362.6423013,
-    "ast_hash": "2e12b05cddf9b65206034ea61b89a590",
+    "mtime": 1794814995.7456405,
+    "ast_hash": "d79240a448afdcaa3f17c3d8a5b2f954",
     "semantic_hash": ""
   },
   "appstore-screenshots.html": {
-    "mtime": 1784986353.9714265,
-    "ast_hash": "04a4f6be99d69dba9baf6d4b3df4130f",
+    "mtime": 1794814995.7456405,
+    "ast_hash": "f6aba936b10b4f4b61e41e393a6c8877",
     "semantic_hash": ""
   },
   "assets/identitet.md": {
@@ -285,8 +280,8 @@
     "semantic_hash": ""
   },
   "codemagic.yaml": {
-    "mtime": 1792759616.790127,
-    "ast_hash": "030f2d3140e19d96e7ea3fa703541d8c",
+    "mtime": 1794814995.7466395,
+    "ast_hash": "2538b10feea4de5f979261dd00142c80",
     "semantic_hash": ""
   },
   "en.html": {
@@ -305,23 +300,23 @@
     "semantic_hash": ""
   },
   "playstore-data-safety.md": {
-    "mtime": 1784978922.0229793,
-    "ast_hash": "a2a35fc1044a2c76a805518e1f5505cc",
+    "mtime": 1794814995.7476382,
+    "ast_hash": "5b779d527e891a8e865b22bf3b6553a6",
     "semantic_hash": ""
   },
   "playstore-listing-en.txt": {
-    "mtime": 1784978883.117453,
-    "ast_hash": "d59349923a511afc07abce64d9b30c7b",
+    "mtime": 1794814995.7486382,
+    "ast_hash": "aa40f8948a0402fb2abe875b584560c3",
     "semantic_hash": ""
   },
   "playstore-listing-no.txt": {
-    "mtime": 1784978897.2873008,
-    "ast_hash": "9453c4597d624905a513ccbe3c2cb6fa",
+    "mtime": 1794814995.7486382,
+    "ast_hash": "aaefabf5f5063e3b6b623edc341981f6",
     "semantic_hash": ""
   },
   "privacy.html": {
-    "mtime": 1792759616.7963428,
-    "ast_hash": "3be5880fd8d926e2d249582dc4c110dd",
+    "mtime": 1794817703.9135592,
+    "ast_hash": "a88a7e2a4618d89811934ad2dc3343b5",
     "semantic_hash": ""
   },
   "review-notes-1.0.2.md": {
@@ -395,8 +390,8 @@
     "semantic_hash": ""
   },
   "www/index.html": {
-    "mtime": 1792759882.2114277,
-    "ast_hash": "8aa532c10d6daed5ecac7d1370a0fa09",
+    "mtime": 1794817649.9724784,
+    "ast_hash": "46a80fe4d7108212e957452fcda62de7",
     "semantic_hash": ""
   },
   "android/app/src/main/res/drawable-land-hdpi/splash.png": {
@@ -742,6 +737,171 @@
   "www/assets/sammen-logo.svg": {
     "mtime": 1781521744.12795,
     "ast_hash": "84503da4b903da4570e286e7544b963c",
+    "semantic_hash": ""
+  },
+  "ios/App/App/AppReviewPlugin.swift": {
+    "mtime": 1794814995.7476382,
+    "ast_hash": "29e7d4209e27d4c798852302f51e7c19",
+    "semantic_hash": ""
+  },
+  "scripts/register-ios-plugins.js": {
+    "mtime": 1794814995.802552,
+    "ast_hash": "18efd32438df428f6d4b455461a94b59",
+    "semantic_hash": ""
+  },
+  "appstore-listing-en.txt": {
+    "mtime": 1794817703.9181476,
+    "ast_hash": "5558c087c19ce497183983c3e13d4065",
+    "semantic_hash": ""
+  },
+  "review-notes-1.0.7.md": {
+    "mtime": 1794814995.7496383,
+    "ast_hash": "c3ad97e8d40bbd830281bf8be10ec1a9",
+    "semantic_hash": ""
+  },
+  "review-notes-1.0.8.md": {
+    "mtime": 1794817703.9135592,
+    "ast_hash": "dc9165f7d1b1dcde5f75020f42a8e814",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-1-home.jpg": {
+    "mtime": 1794814995.7521474,
+    "ast_hash": "d7608c491b3926530148afab44c91733",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-2-question.jpg": {
+    "mtime": 1794814995.7536547,
+    "ast_hash": "63b736f7f299bb856fe9ee7ee0542726",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-3-breathing.jpg": {
+    "mtime": 1794814995.7556555,
+    "ast_hash": "ef9357f3f2f0eb8186ce7631dfc7c29a",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-4-programmes.jpg": {
+    "mtime": 1794814995.7566614,
+    "ast_hash": "79df0639bc061fd331b3b7ace11417f2",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-5-progress.jpg": {
+    "mtime": 1794814995.75966,
+    "ast_hash": "f21c72ee3da2c3f1da1b7e4b5c459e7e",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-6-skip-stones.jpg": {
+    "mtime": 1794814995.7622793,
+    "ast_hash": "a4ac1d1033ee5d98cec7e685342b5dd3",
+    "semantic_hash": ""
+  },
+  "screenshots/en-6.3/together-7-dark.jpg": {
+    "mtime": 1794814995.764281,
+    "ast_hash": "203e2c6dbead07d124b987768420b4ad",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-1-home.jpg": {
+    "mtime": 1794814995.7662816,
+    "ast_hash": "90a3378db6ce018ff88d4facf783650e",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-2-question.jpg": {
+    "mtime": 1794814995.7682898,
+    "ast_hash": "3b592374100b5b23310446747d64ba80",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-3-breathing.jpg": {
+    "mtime": 1794814995.7692814,
+    "ast_hash": "9bdd54f1dca957c7d2fae27f76180b03",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-4-programmes.jpg": {
+    "mtime": 1794814995.7712812,
+    "ast_hash": "826e739f8ba11a28feb16aff50d026f3",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-5-progress.jpg": {
+    "mtime": 1794814995.7722805,
+    "ast_hash": "02cdfe11acc7821bcde61e055cfdd935",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-6-skip-stones.jpg": {
+    "mtime": 1794814995.7742739,
+    "ast_hash": "53ed6fcc08647c065724da6a274af5f2",
+    "semantic_hash": ""
+  },
+  "screenshots/en/together-7-dark.jpg": {
+    "mtime": 1794814995.7752802,
+    "ast_hash": "5626abdc38f9464d5f848c963eed7ef1",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-1-hjem.jpg": {
+    "mtime": 1794814995.7778432,
+    "ast_hash": "6a3c40e5d4798e0b0d3c547ccd16f033",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-2-sporsmal.jpg": {
+    "mtime": 1794814995.7809951,
+    "ast_hash": "20a5f751ed957c79401207322a778da5",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-3-pust.jpg": {
+    "mtime": 1794814995.7820044,
+    "ast_hash": "5def3e458d5a8b96f257009c749236b3",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-4-programmer.jpg": {
+    "mtime": 1794814995.783998,
+    "ast_hash": "e06356e7aaf5bdca277eae7fb8f64767",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-5-fremgang.jpg": {
+    "mtime": 1794814995.7860036,
+    "ast_hash": "ddc15fabab5d2e6e455abe930badac74",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-6-fiskesprett.jpg": {
+    "mtime": 1794814995.7869973,
+    "ast_hash": "61502319ca175adddb2c24e09372808a",
+    "semantic_hash": ""
+  },
+  "screenshots/no-6.3/together-no-7-mork.jpg": {
+    "mtime": 1794814995.788991,
+    "ast_hash": "5a36334e2ffbe28e083d9a2a72a50c9b",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-1-hjem.jpg": {
+    "mtime": 1794814995.790997,
+    "ast_hash": "7662fc033ed222307955ff1e19aac5f7",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-2-sporsmal.jpg": {
+    "mtime": 1794814995.792994,
+    "ast_hash": "057974914269f4af921c6ce6df11dc06",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-3-pust.jpg": {
+    "mtime": 1794814995.7955024,
+    "ast_hash": "6ebc9169e3e89ec6606b5141225dd4a5",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-4-programmer.jpg": {
+    "mtime": 1794814995.7975473,
+    "ast_hash": "3642d757d6f450c49eac61ca107b165e",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-5-fremgang.jpg": {
+    "mtime": 1794814995.7995486,
+    "ast_hash": "73b231a8bc9c20c11c26d88f441adf3a",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-6-fiskesprett.jpg": {
+    "mtime": 1794814995.8005486,
+    "ast_hash": "b62fbb5587ae8aaf282b20e6bfe8ef07",
+    "semantic_hash": ""
+  },
+  "screenshots/no/together-no-7-mork.jpg": {
+    "mtime": 1794814995.802552,
+    "ast_hash": "b79b7891a4443e968465f5b9d6402ded",
     "semantic_hash": ""
   }
 }
