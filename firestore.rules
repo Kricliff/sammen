@@ -98,14 +98,37 @@ service cloud.firestore {
       }
     }
 
+    // Shared shape checks for every report: the caller is the reporter, and
+    // the copied post/reply fields stay within the same limits as posts.
+    function isValidReport() {
+      let d = request.resource.data;
+      return d.reporter == request.auth.uid
+        && d.postId is string && d.postId.size() > 0 && d.postId.size() <= 64
+        && (!('reason' in d) || d.reason == null || (d.reason is string && d.reason.size() <= 200))
+        && (!('who' in d) || d.who == null || (d.who is string && d.who.size() <= 24))
+        && (!('text' in d) || d.text == null || (d.text is string && d.text.size() <= 2000));
+    }
+
     match /reports/{reportId} {
-      // Doc ID must be `${postId}_${reporterUid}` (matches the app's own
-      // convention) and `reporter` must be the caller - ties every report
-      // to exactly one post and one self-attested reporter, and doubles as
-      // "one report per user per post" since the ID is deterministic.
-      allow create: if isSignedIn()
-                    && reportId == request.resource.data.postId + '_' + request.auth.uid
-                    && request.resource.data.reporter == request.auth.uid;
+      // Post report: doc ID must be `${postId}_${reporterUid}` (matches the
+      // app's own convention) - ties every report to exactly one post and one
+      // self-attested reporter, and doubles as "one report per user per post"
+      // since the ID is deterministic.
+      //
+      // Reply report (has `replyId`): doc ID `${postId}_${replyId}_${reporterUid}`
+      // from 1.0.9 on. Up to 1.0.8 the app filed reply reports with
+      // collection('reports').add() (a 20-char auto-ID), which the old rule
+      // rejected, so every reply report was silently lost (found 2026-11-29).
+      // The auto-ID form is still accepted so reply reports from installed
+      // 1.0.8 apps start arriving as soon as these rules are published.
+      allow create: if isSignedIn() && isValidReport() && (
+        (!('replyId' in request.resource.data)
+          && reportId == request.resource.data.postId + '_' + request.auth.uid)
+        || (request.resource.data.replyId is string
+          && isAutoId(request.resource.data.replyId)
+          && (reportId == request.resource.data.postId + '_' + request.resource.data.replyId + '_' + request.auth.uid
+              || isAutoId(reportId)))
+      );
       allow read, update, delete: if false;
     }
 

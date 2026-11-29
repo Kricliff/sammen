@@ -3420,7 +3420,10 @@ async function submitReplyReport(postId, replyId, reason) {
   toast(t("reported_hidden_toast"));
   if (fbDb && fbUser) {
     try {
-      await fbDb.collection("reports").add({
+      // Deterministic doc id (postId_replyId_reporterUid), required by
+      // firestore.rules; collection.add() was rejected, so reply reports
+      // never arrived before 1.0.9.
+      await fbDb.collection("reports").doc(postId + "_" + replyId + "_" + fbUser.uid).set({
         postId, replyId, reason, reporter: fbUser.uid,
         who: reply ? reply.who : null, text: reply ? reply.text : null,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
