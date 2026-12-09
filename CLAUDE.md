@@ -18,7 +18,7 @@ Kristian Clifford (coach og mental trener) bygger en mental helse-app for menn. 
 - **GitHub**: https://github.com/Kricliff/sammen
 - **GitHub Pages demo**: https://kricliff.github.io/sammen/en.html (alltid Pro, engelsk)
 - **Privacy Policy**: https://kricliff.github.io/sammen/privacy.html
-- **Support/kontakt (i appen og mot Apple)**: together@cliffordcoaching.no
+- **Support/kontakt (i appen og mot Apple)**: together@clifford.no
 - **Coaching-side**: https://cliffordcoaching.no
 
 ## Filstruktur
@@ -76,7 +76,7 @@ Kristian Clifford (coach og mental trener) bygger en mental helse-app for menn. 
 - **Deling og vurdering**: `shareApp(source)` (Web Share, ellers kopierer lenken) fra delekortet øverst i Profil og fra fullført-vinduet når et program er ferdig. `maybeAskForReview()` kaller Apples egen vurderingsdialog (`AppReviewPlugin.swift`, SKStoreReviewController, krav i retningslinje 5.6.1) etter 7 dager på rad med humør «Okay» eller bedre, eller når et program er fullført. Maks én gang per 120 dager (`state.reviewAskedAt`).
 - **Today's question på Hjem**: `homeQuestionCard()` under humørkortet. Svar-knappen sender via Community-porten hvis retningslinjene ikke er godtatt.
 - **Spillet «Skip stones» / «Fiskesprett»** (Training → Switch off): canvas-spill med én knapp i `openStoneGame()`, uten tid og uten å tape. Rekorden ligger i `state.stoneBest`. Teller ikke som øvelse.
-- **Coach-kontaktskjema**: kun synlig når `L() === "no"` (norsk språkinnstilling, uavhengig av App Store-locale); oversettelsesnøkler (`coach_contact_*`) finnes derfor kun i `no:`-ordboken; mailer til together@cliffordcoaching.no
+- **Coach-kontaktskjema**: kun synlig når `L() === "no"` (norsk språkinnstilling, uavhengig av App Store-locale); oversettelsesnøkler (`coach_contact_*`) finnes derfor kun i `no:`-ordboken; mailer til together@clifford.no
 
 ## App Store
 

@@ -23,7 +23,7 @@ Report / Block / Hide. Posts that receive multiple reports are
 automatically hidden pending review. Reports are reviewed and
 actioned within 24 hours. Users can manage blocked users and report
 issues under Profile → Safety & community. In-app contact for abuse
-reports: together@cliffordcoaching.no. Age rating is set to 18+.
+reports: together@clifford.no. Age rating is set to 18+.
 
 Test path: Community tab → accept guidelines → tap "⋯ More" on any
 post to see Report / Block / Hide.
@@ -43,5 +43,5 @@ elsewhere in the app).
 
 If anything fails to load during review, it is most likely a
 temporary network issue with the subscription or community service —
-please retry, or contact us at together@cliffordcoaching.no and we
+please retry, or contact us at together@clifford.no and we
 will respond promptly.

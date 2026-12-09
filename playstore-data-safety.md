@@ -58,7 +58,7 @@ Yes.
   the user from the app ("⋯ More" → Delete on their own posts), and the anonymous
   Firebase backup is deleted by turning off Profile → Your data → Automatic
   cloud backup. Add the support email
-  (together@cliffordcoaching.no) as the contact for deletion requests Google can't
+  (together@clifford.no) as the contact for deletion requests Google can't
   self-serve.
 - Committed to following the Play Families Policy: N/A (app is not designed for
   children: confirm age rating below)

@@ -33,7 +33,7 @@ Humør, dagbok og logger er private. Ingen konto, ikke navn, ikke e-post. Dataen
 Helse og trening (eller Livsstil, avhengig av hva som fungerer best)
 
 === KONTAKT-E-POST ===
-together@cliffordcoaching.no
+together@clifford.no
 
 === PERSONVERN-URL ===
 https://kricliff.github.io/sammen/privacy.html

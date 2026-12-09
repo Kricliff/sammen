@@ -33,7 +33,7 @@ Your moods, journal and logs are private. No account, no name, no email. Your da
 Health & Fitness (or Lifestyle, whichever performs better once live)
 
 === CONTACT EMAIL ===
-together@cliffordcoaching.no
+together@clifford.no
 
 === PRIVACY POLICY URL ===
 https://kricliff.github.io/sammen/privacy.html

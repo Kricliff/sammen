@@ -27,7 +27,7 @@ not required".
 **UGC / Guideline 1.2** — gate must be accepted on first Community visit;
 automated content filter at posting; Report/Block/Hide under "⋯ More";
 report-threshold auto-hide; managed under Profile → Safety & community;
-in-app contact together@cliffordcoaching.no; 24-hour moderation commitment;
+in-app contact together@clifford.no; 24-hour moderation commitment;
 age rating 18+. Test path: Community tab → accept guidelines → "⋯ More" on
 any post.
 
@@ -43,13 +43,13 @@ padlock).
 
 If anything fails to load during review, it is most likely a
 temporary network issue with the subscription or community service —
-please retry, or contact us at together@cliffordcoaching.no and we
+please retry, or contact us at together@clifford.no and we
 will respond promptly.
 ```
 
 ## Rules
 
-- Contact email is **together@cliffordcoaching.no** — never kricliff@gmail.com.
+- Contact email is **together@clifford.no** — never kricliff@gmail.com.
 - Reviewers work in English; write the notes in English even though the
   conversation is Norwegian.
 - Any claim in the notes must be true in the submitted build AND in App Store
