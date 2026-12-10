@@ -10,8 +10,20 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.kricliff.together
       node: latest
-      xcode: 26.x  # Xcode 27 breaks RevenueCat 5.20 (pod from purchases-capacitor 9.x). Apple requires the iOS 26 SDK today; revisit before spring 2027.
+      xcode: latest
     scripts:
+      # Xcode 27 fails to compile the RevenueCat 5.20 pod (from purchases-capacitor 9.x),
+      # so switch to the newest installed Xcode 26, which still meets Apple's iOS 26 SDK rule.
+      # Remove this step once purchases-capacitor is upgraded. Revisit before spring 2027.
+      - name: Select Xcode 26
+        script: |
+          echo "Installed Xcode versions:"
+          ls -d /Applications/Xcode*.app
+          XC=$(ls -d /Applications/Xcode-26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XC" ]; then echo "No Xcode 26 found on this machine"; exit 1; fi
+          sudo xcode-select -s "$XC/Contents/Developer"
+          echo "DEVELOPER_DIR=$XC/Contents/Developer" >> $CM_ENV
+          xcodebuild -version
       - name: Install npm dependencies
         script: npm install --legacy-peer-deps
       - name: Capacitor copy
