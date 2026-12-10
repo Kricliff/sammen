@@ -374,6 +374,7 @@ const defaultState = {
   seenReplyCounts: {},
   reviewAskedAt: null,
   stoneBest: 0,
+  shareAsk: { days: 0, lastDay: null, shownAt: null, count: 0, never: false },
 };
 
 let state = loadState();
@@ -874,6 +875,7 @@ const T = {
     support_unavailable: "Tips aren't available right now. Please try again later.", support_thanks: "Thank you. It genuinely helps.", support_failed: "Something went wrong. Please try again.",
     share_card_title: "Know a man who could use this?", share_card_text: "Most men find help through a friend. Send him the app, no explanation needed.",
     share_app_btn: "Share Together", share_link_copied: "Link copied. Paste it into a message to a mate.",
+    share_ask_title: "Is there someone who could use this?", share_ask_text: "Maybe a friend, a brother, a colleague or your dad. Most men don't ask for help, but they do open a link from someone they trust.", share_ask_later: "Not now", share_ask_never: "Don't ask again",
     share_app_text: "I've been using Together, a free app for men's mental health: short exercises, a private mood log and an anonymous community. Thought it might be useful for you too.",
     rate_app_lbl: "Rate Together in the App Store", rate_app_sub: "A review helps other men find the app.",
     prog_finished_title: "Programme complete",
@@ -1305,6 +1307,7 @@ const T = {
     support_unavailable: "Det går ikke å gi tips akkurat nå. Prøv igjen senere.", support_thanks: "Tusen takk. Det hjelper virkelig.", support_failed: "Noe gikk galt. Prøv igjen.",
     share_card_title: "Kjenner du en mann som kunne trengt dette?", share_card_text: "De fleste menn finner hjelp gjennom en venn. Send ham appen, du trenger ikke forklare noe.",
     share_app_btn: "Del Together", share_link_copied: "Lenken er kopiert. Lim den inn i en melding til en kompis.",
+    share_ask_title: "Er det noen som kunne trengt denne?", share_ask_text: "Kanskje en venn, en bror, en kollega eller faren din. De fleste menn ber ikke om hjelp, men de åpner en lenke fra noen de stoler på.", share_ask_later: "Ikke nå", share_ask_never: "Ikke spør igjen",
     share_app_text: "Jeg har brukt Together, en gratis app for menns psykiske helse: korte øvelser, en privat humørlogg og et anonymt fellesskap. Tenkte den kunne være nyttig for deg også.",
     rate_app_lbl: "Gi Together en vurdering i App Store", rate_app_sub: "En vurdering hjelper andre menn å finne appen.",
     prog_finished_title: "Programmet er fullført",
@@ -2268,6 +2271,7 @@ function openAdventGrid() {
   openModal(`<h3>\u{1F384} ${t("advent_label")}</h3><div class="sub">${t("advent_grid_sub")}</div><div class="adventGrid" style="grid-template-columns:repeat(${adventDoorCount() === 25 ? 5 : 6}, 1fr)">${cells}</div>`);
 }
 // Full-screen welcome, shown once per year on the first app open between 1 and 24 December.
+let sessionAdventIntroShown = false;
 function maybeShowAdventIntro() {
   const day = adventToday();
   const year = new Date().getFullYear();
@@ -2300,6 +2304,7 @@ function maybeShowAdventIntro() {
     </div>
     <div class="aiBtns">${action}<button class="btn ${action ? "light" : "primary"}" onclick="closeAdventIntro()">${t("advent_intro_continue")}</button></div>`;
   document.getElementById("app").appendChild(ov);
+  sessionAdventIntroShown = true;
   state.adventIntroSeen = year;
   markAdventOpened(day);
   logEvent("advent_intro_shown", { day });
@@ -2760,6 +2765,36 @@ function maybeAskForReview(trigger) {
   save();
   logEvent("review_prompt", { trigger });
   setTimeout(() => { try { rv.requestReview(); } catch (e) {} }, 1500);
+}
+// Popup on app open that invites the user to recommend the app to someone who might need it.
+// Counts distinct days the app is opened. First shown on the 3rd day of use, then at most
+// every 30 days, 4 times in total. Never on top of another popup, and never right after a low mood.
+const SHARE_ASK_MIN_DAYS = 3, SHARE_ASK_GAP_DAYS = 30, SHARE_ASK_MAX = 4;
+function maybeShowSharePrompt() {
+  const sa = state.shareAsk = Object.assign({ days: 0, lastDay: null, shownAt: null, count: 0, never: false }, state.shareAsk || {});
+  const today = todayStr();
+  if (sa.lastDay !== today) { sa.lastDay = today; sa.days++; save(); }
+  if (sa.never || sa.count >= SHARE_ASK_MAX || sa.days < SHARE_ASK_MIN_DAYS) return;
+  if (sa.shownAt && Date.now() - new Date(sa.shownAt).getTime() < SHARE_ASK_GAP_DAYS * 86400000) return;
+  if (sessionAdventIntroShown) return;
+  if (document.querySelector("#modalWrap, #adventIntro, #programOverlay, #exerciseOverlay")) return;
+  const lastMoodDay = Object.keys(state.moods || {}).sort().pop();
+  if (lastMoodDay && state.moods[lastMoodDay].level <= 2) return;
+  sa.shownAt = new Date().toISOString(); sa.count++; save();
+  logEvent("share_prompt_shown", { count: sa.count });
+  openModal(`
+    <div style="font-size:2rem;margin-bottom:6px">\u{1F91D}</div>
+    <h3>${t("share_ask_title")}</h3>
+    <div class="sub" style="line-height:1.5">${t("share_ask_text")}</div>
+    <button class="btn" style="width:100%;margin-top:6px" onclick="closeModal();shareApp('open_prompt')">${t("share_app_btn")}</button>
+    <button class="btn secondary" style="width:100%;margin-top:8px" onclick="closeModal();logEvent('share_prompt_later', {})">${t("share_ask_later")}</button>
+    <button class="btn ghost" style="width:100%;margin-top:4px;font-size:0.85rem" onclick="dismissSharePrompt()">${t("share_ask_never")}</button>
+  `);
+}
+function dismissSharePrompt() {
+  state.shareAsk.never = true; save();
+  logEvent("share_prompt_never", {});
+  closeModal();
 }
 function isNativeIOS() { return window.Capacitor?.getPlatform?.() === "ios"; }
 function quitProgram(id) {
@@ -4383,6 +4418,7 @@ render();
   logScreenView(currentTab);
   setTimeout(checkICloudRestore, 1200);
   setTimeout(maybeShowAdventIntro, 3000);
+  setTimeout(maybeShowSharePrompt, 4000);
 })();
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
