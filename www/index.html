@@ -879,6 +879,7 @@ const T = {
     share_card_title: "Know a man who could use this?", share_card_text: "Most men find help through a friend. Send him the app, no explanation needed.",
     share_app_btn: "Share Together", share_link_copied: "Link copied. Paste it into a message to a mate.",
     share_ask_title: "Is there someone who could use this?", share_ask_text: "Maybe a friend, a brother, a colleague or your dad. Most men don't ask for help, but they do open a link from someone they trust.", share_ask_later: "Not now", share_ask_never: "Don't ask again",
+    share_ask_support: "Want to support the app too? A small tip helps keep Together free for everyone.",
     share_app_text: "I've been using Together, a free app for men's mental health: short exercises, a private mood log and an anonymous community. Thought it might be useful for you too.",
     rate_app_lbl: "Rate Together in the App Store", rate_app_sub: "A review helps other men find the app.",
     prog_finished_title: "Programme complete",
@@ -1314,6 +1315,7 @@ const T = {
     share_card_title: "Kjenner du en mann som kunne trengt dette?", share_card_text: "De fleste menn finner hjelp gjennom en venn. Send ham appen, du trenger ikke forklare noe.",
     share_app_btn: "Del Together", share_link_copied: "Lenken er kopiert. Lim den inn i en melding til en kompis.",
     share_ask_title: "Er det noen som kunne trengt denne?", share_ask_text: "Kanskje en venn, en bror, en kollega eller faren din. De fleste menn ber ikke om hjelp, men de åpner en lenke fra noen de stoler på.", share_ask_later: "Ikke nå", share_ask_never: "Ikke spør igjen",
+    share_ask_support: "Vil du også støtte appen? Et lite tips hjelper Together å forbli gratis for alle.",
     share_app_text: "Jeg har brukt Together, en gratis app for menns psykiske helse: korte øvelser, en privat humørlogg og et anonymt fellesskap. Tenkte den kunne være nyttig for deg også.",
     rate_app_lbl: "Gi Together en vurdering i App Store", rate_app_sub: "En vurdering hjelper andre menn å finne appen.",
     prog_finished_title: "Programmet er fullført",
@@ -2867,6 +2869,10 @@ function maybeShowSharePrompt() {
     <button class="btn" style="width:100%;margin-top:6px" onclick="closeModal();shareApp('open_prompt')">${t("share_app_btn")}</button>
     <button class="btn secondary" style="width:100%;margin-top:8px" onclick="closeModal();logEvent('share_prompt_later', {})">${t("share_ask_later")}</button>
     <button class="btn ghost" style="width:100%;margin-top:4px;font-size:0.85rem" onclick="dismissSharePrompt()">${t("share_ask_never")}</button>
+    ${isNativeIOS() ? `<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px;font-size:0.82rem;line-height:1.5;color:var(--text-soft);text-align:center">
+      \u{2615} ${t("share_ask_support")}<br>
+      <button class="btn ghost" style="font-size:0.82rem;padding:6px 10px;margin-top:2px" onclick="closeModal();logEvent('share_prompt_support', {});openSupportSheet()">${t("support_btn")} \u{203A}</button>
+    </div>` : ""}
   `);
 }
 function dismissSharePrompt() {

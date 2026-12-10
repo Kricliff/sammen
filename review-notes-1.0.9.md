@@ -14,7 +14,10 @@ not required".
   sharing, and the app does not know whether or with whom anything
   was shared. The sheet appears at most every 30 days and 4 times in
   total, never after the user has logged a low mood, and "Don't ask
-  again" turns it off for good.
+  again" turns it off for good. Below the buttons, a small line
+  mentions that a tip can support the app and links to the existing
+  "Support Together" tip screen (optional consumables described
+  below; a tip unlocks nothing).
   Note for review: because it waits for the third day of use, it will
   not appear on a fresh install. The same sharing feature is always
   available from the card at the top of the Profile tab.
