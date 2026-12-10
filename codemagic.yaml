@@ -10,7 +10,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.kricliff.together
       node: latest
-      xcode: latest
+      xcode: 26.x  # Xcode 27 breaks RevenueCat 5.20 (pod from purchases-capacitor 9.x). Apple requires the iOS 26 SDK today; revisit before spring 2027.
     scripts:
       - name: Install npm dependencies
         script: npm install --legacy-peer-deps
