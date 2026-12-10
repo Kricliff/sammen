@@ -539,6 +539,9 @@ const T = {
     nov_promo_btn: "Start the programme", steps_todays_step: "Today's step", steps_done_btn: "Done",
     steps_done_today: "Done for today. See you tomorrow.",
     steps_finished_text: "You've taken 30 small steps. Hold on to the ones that worked.", steps_finished_btn: "Finish programme",
+    new_year_msg: "New year, same you, and that's fine. You don't need a big resolution today. Just check in with yourself.",
+    jan_promo_label: "January · Small steps beat big resolutions",
+    jan_promo_text: "Most New Year's resolutions are gone by February. Small steps last longer. 30 small steps gives you one concrete action a day, just a few minutes each.",
     mens_day_msg: "Today is International Men's Day. Check in on one man in your life. Start with yourself.",
     no_mood_entries: "No mood entries yet. Log your first mood on the Home tab.", yesterday_lbl: "Yesterday",
     mood_chart_locked_desc: "See how your mood has moved over the last 30 days.",
@@ -971,6 +974,9 @@ const T = {
     nov_promo_btn: "Start programmet", steps_todays_step: "Dagens steg", steps_done_btn: "Gjort",
     steps_done_today: "Gjort for i dag. Vi ses i morgen.",
     steps_finished_text: "Du har tatt 30 små steg. Behold de som fungerte.", steps_finished_btn: "Avslutt programmet",
+    new_year_msg: "Nytt år, samme deg, og det er helt greit. Du trenger ikke et stort forsett i dag. Bare kjenn etter hvordan du har det.",
+    jan_promo_label: "Januar · Små steg slår store forsetter",
+    jan_promo_text: "De fleste nyttårsforsetter er borte i februar. Små steg varer lenger. 30 små steg gir deg én konkret handling om dagen, bare noen få minutter hver gang.",
     mens_day_msg: "I dag er den internasjonale mannsdagen. Sjekk inn på én mann i livet ditt. Start med deg selv.",
     no_mood_entries: "Ingen humørregistreringer ennå. Registrer det første på Hjem-fanen.", yesterday_lbl: "I går",
     mood_chart_locked_desc: "Se hvordan humøret ditt har vært de siste 30 dagene.",
@@ -1689,6 +1695,74 @@ const NOVEMBER_PROMPTS_NO = [
   "Hva vil du fortsette med når november er over?",
 ];
 function isNovember() { return new Date().getMonth() === 10; }
+// January: one question per calendar day (index = date - 1). New year, small habits, the dark and tight month.
+const JANUARY_PROMPTS = [
+  "A new year doesn't need a new you. What's one thing from last year you want to keep?",
+  "What did last year teach you about yourself?",
+  "What's one small habit you'd like to still be doing in March?",
+  "How are you feeling now that the holidays are over and normal life is back?",
+  "What's one thing you're carrying into this year that you'd like to put down?",
+  "Who do you want to see more of this year?",
+  "What's one promise to yourself that's actually realistic?",
+  "How has your sleep been since the holidays?",
+  "January can be tight on money. How are you handling the pressure?",
+  "What's one thing you did last year that you're quietly proud of?",
+  "What gets you out of bed on the dark mornings?",
+  "When did you last get outside in daylight?",
+  "Think of a goal that didn't stick. What got in the way?",
+  "Who did you lose touch with last year that you'd like to message?",
+  "What does a good ordinary day look like for you?",
+  "What's one thing you'd like to say no to more often this year?",
+  "What's one thing you'd like to say yes to more often?",
+  "How do you notice that you're starting to struggle, before it gets bad?",
+  "Mid-January is often the toughest stretch. What helps you get through it?",
+  "What's one thing that made you laugh this week?",
+  "If a mate told you he was having a rough January, what would you say to him?",
+  "What's one small thing you could do for your body today?",
+  "How much time do you spend on your phone in the evenings, and how do you feel afterwards?",
+  "What are you looking forward to this year?",
+  "Who in your life would notice if you weren't doing well?",
+  "What do you need more of right now: rest, people or movement?",
+  "What have you been putting off that would take less than ten minutes?",
+  "What's something you've got better at over the past year?",
+  "How do you talk to yourself when something goes wrong?",
+  "What would you like to have done by the end of February?",
+  "January's nearly done. What went better than you expected?",
+];
+const JANUARY_PROMPTS_NO = [
+  "Et nytt år trenger ikke en ny deg. Hva er én ting fra i fjor du vil ta med deg videre?",
+  "Hva lærte fjoråret deg om deg selv?",
+  "Hva er én liten vane du gjerne vil fortsatt holde på med i mars?",
+  "Hvordan har du det nå som høytiden er over og hverdagen er tilbake?",
+  "Hva er én ting du bærer med deg inn i året som du gjerne vil legge fra deg?",
+  "Hvem vil du se mer til i år?",
+  "Hva er ett løfte til deg selv som faktisk er realistisk?",
+  "Hvordan har søvnen vært etter høytiden?",
+  "Januar kan være trang økonomisk. Hvordan takler du presset?",
+  "Hva er én ting du gjorde i fjor som du er stille stolt av?",
+  "Hva får deg ut av senga de mørke morgenene?",
+  "Når var du sist ute i dagslys?",
+  "Tenk på et mål som ikke holdt. Hva kom i veien?",
+  "Hvem mistet du kontakten med i fjor som du kunne sendt en melding?",
+  "Hvordan ser en god, vanlig dag ut for deg?",
+  "Hva er én ting du vil si nei til oftere i år?",
+  "Hva er én ting du vil si ja til oftere?",
+  "Hvordan merker du at du begynner å slite, før det blir ille?",
+  "Midten av januar er ofte den tyngste perioden. Hva hjelper deg gjennom den?",
+  "Hva er én ting som fikk deg til å le denne uka?",
+  "Hvis en kompis fortalte at januar var tung for ham, hva ville du sagt?",
+  "Hva er én liten ting du kan gjøre for kroppen din i dag?",
+  "Hvor mye tid bruker du på mobilen om kveldene, og hvordan har du det etterpå?",
+  "Hva gleder du deg til i år?",
+  "Hvem i livet ditt ville merket det hvis du ikke hadde det bra?",
+  "Hva trenger du mer av akkurat nå: hvile, folk eller bevegelse?",
+  "Hva har du utsatt som ville tatt under ti minutter?",
+  "Hva har du blitt bedre på det siste året?",
+  "Hvordan snakker du til deg selv når noe går galt?",
+  "Hva vil du ha fått gjort innen utgangen av februar?",
+  "Januar er nesten over. Hva gikk bedre enn du trodde?",
+];
+function isJanuary() { return new Date().getMonth() === 0; }
 
 const DAILY_MESSAGES = [
   { text: "How are you actually doing today? One tap, five seconds.", tag: "check" },
@@ -1777,6 +1851,7 @@ const DAILY_MESSAGES_NO = [
 function todayMessage() {
   const now = new Date();
   if (now.getMonth() === 10 && now.getDate() === 19) return { text: t("mens_day_msg"), tag: "boost" };
+  if (now.getMonth() === 0 && now.getDate() === 1) return { text: t("new_year_msg"), tag: "boost" };
   const arr = L() === "no" ? DAILY_MESSAGES_NO : DAILY_MESSAGES;
   return arr[Math.floor(Date.now() / 86400000) % arr.length];
 }
@@ -2368,11 +2443,14 @@ function stepsHomeCard() {
              : `<div class="actions"><button class="btn small" onclick="completeProgramDay('steps30', ${day})">${t("steps_done_btn")}</button></div>`}`}
     </div>`;
   }
-  const key = "nov-promo-" + new Date().getFullYear();
-  if (!isNovember() || state.dismissedNudges[key]) return "";
+  // November (men's health month) and 2 to 31 January (after New Year's Day, which has the holiday help card)
+  const jan = isJanuary() && new Date().getDate() >= 2;
+  const key = (jan ? "jan-promo-" : "nov-promo-") + new Date().getFullYear();
+  if (!(isNovember() || jan) || state.dismissedNudges[key]) return "";
+  const pre = jan ? "jan" : "nov";
   return `<div class="card nudge">
-    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">${p.icon} ${t("nov_promo_label")}</div>
-    <p>${t("nov_promo_text")}</p>
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">${p.icon} ${t(pre + "_promo_label")}</div>
+    <p>${t(pre + "_promo_text")}</p>
     <div class="actions">
       <button class="btn small" onclick="startProgram('steps30')">${t("nov_promo_btn")}</button>
       <button class="btn small ghost" onclick="dismissNudge('${key}')">${t("nudge_not_now")}</button>
@@ -3285,6 +3363,10 @@ function dailyPrompt() {
   if (isNovember()) {
     const nov = L() === "no" ? NOVEMBER_PROMPTS_NO : NOVEMBER_PROMPTS;
     return nov[(new Date().getDate() - 1) % nov.length];
+  }
+  if (isJanuary()) {
+    const jan = L() === "no" ? JANUARY_PROMPTS_NO : JANUARY_PROMPTS;
+    return jan[(new Date().getDate() - 1) % jan.length];
   }
   const arr = L() === "no" ? DAILY_PROMPTS_NO : DAILY_PROMPTS;
   // Local day number, so the question changes at local midnight rather than UTC midnight

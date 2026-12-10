@@ -1,5 +1,5 @@
 NORSK APP STORE-LOKALISERING (Bokmål)
-Klar til å limes inn når versjon 1.0.8 opprettes i App Store Connect
+Klar til å limes inn når versjon 1.0.9 opprettes i App Store Connect
 (App Information-siden er låst til app-navn kan endres til du oppretter ny versjon).
 
 === APP NAME (17 tegn, maks 30) ===
@@ -13,7 +13,12 @@ Mental trening for menn
 1. til 24. desember (139 tegn):
 Julen kan være tung. Åpne én liten luke om dagen i julekalenderen, med verktøy for julebordet, familiemiddagen og de stille dagene. Gratis.
 
-Fra 25. desember, bytt tilbake til den tidløse teksten:
+25. til 31. desember: bytt tilbake til den tidløse teksten under.
+
+1. til 31. januar (141 tegn):
+Dropp det store forsettet. Ta 30 små steg i stedet, med et nytt spørsmål hver dag i januar. Mental helse laget for menn. Gratis, ingen konto.
+
+Fra 1. februar, bytt tilbake til den tidløse teksten:
 Mental helse laget for menn. Praktiske verktøy, et nytt spørsmål hver dag og et anonymt fellesskap som skjønner det. Gratis, ingen konto.
 
 === KEYWORDS (88 tegn, maks 100) ===
@@ -43,12 +48,11 @@ Humør, dagbok og logger er private. Ingen konto, ikke navn, ikke e-post. Dataen
 
 Bruksvilkår: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
-=== WHAT'S NEW (1.0.8) ===
-- Nytt: julekalender på Hjem. Én liten luke om dagen fram til julaften, og du kan åpne de du har gått glipp av.
-- Nye øvelser for høytiden: Før julebordet, og Før familiemiddagen.
-- Ny artikkel: Når noen mangler i jula.
-- Gjennom høytiden minner Hjem deg på hvor du finner hjelp hvis det blir tungt.
-- Nytt: Støtt Together. Alt er fortsatt gratis og uten reklame, og hjelper appen deg, kan du nå gi et lite tips under Profil.
+=== WHAT'S NEW (1.0.9) ===
+- Nytt for januar: et nytt spørsmål hver dag hele måneden, og et dytt til å bytte ut det store forsettet med 30 små steg.
+- Kjenner du en mann som kunne trengt appen? En gang i blant spør Together om du vil sende den til noen. Du kan skru det av med ett trykk.
+- Rapporter på svar i Fellesskap kommer nå fram til oss som de skal.
+- Små rettelser og forbedringer.
 (Engelsk versjon står i appstore-listing-en.txt.)
 
 === HUSK OGSÅ ===
