@@ -51,8 +51,8 @@ Test path: Community tab → accept guidelines → "⋯ More" on any post.
 === IN-APP PURCHASES (unchanged: optional tips) ===
 
 All features remain free for everyone. There is no paywall and no
-subscription. New in this version is an optional "Support Together"
-card on the Profile tab that offers three one-time tips as
+subscription. Since version 1.0.8, an optional "Support Together"
+card on the Profile tab offers three one-time tips as
 consumable in-app purchases (com.kricliff.together.tip.small,
 .medium and .large). A tip does not unlock any content or feature,
 which the tip screen states before purchase. Purchases go through
