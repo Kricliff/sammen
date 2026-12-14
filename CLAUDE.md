@@ -18,6 +18,12 @@ Kristian Clifford (coach og mental trener) bygger en mental helse-app for menn. 
 - **GitHub**: https://github.com/Kricliff/sammen
 - **GitHub Pages demo**: https://kricliff.github.io/sammen/en.html (alltid Pro, engelsk)
 - **Privacy Policy**: https://kricliff.github.io/sammen/privacy.html
+- **Påminnelse til neste versjon (eieren 2026-12-14):** bytt adressene i App Store Connect til nettsiden clifford.no når neste
+  versjon forberedes (Support URL kan bare endres på en versjon under arbeid): **Privacy Policy URL** (App Privacy)
+  `https://clifford.no/together/personvern/` og **Support URL** (versjonssiden) `https://clifford.no/together/hjelp/`.
+  Sidene der lages fra `privacy.html` og `support.html` her med `tools/lag-appsider.py` i repoet `Kricliff/clifford-no`.
+  Endres personvernteksten, kjør skriptet der også og rett den norske oversettelsen
+  (`tools/oversettelser/together-personvern.nb.html`). La kricliff.github.io-sidene stå. Fjern påminnelsen når adressene er byttet.
 - **Support/kontakt (i appen og mot Apple)**: together@clifford.no
 - **Coaching-side**: https://cliffordcoaching.no
 
